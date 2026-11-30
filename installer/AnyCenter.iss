@@ -1,7 +1,7 @@
 ; AnyCenter Windows installer (Inno Setup 6.4+).
 ;
 ; Built by build.bat / the release workflow:
-;   ISCC.exe /DAppVersion=0.1.0 installer\AnyCenter.iss
+;   ISCC.exe /DAppVersion=0.2.0 installer\AnyCenter.iss
 ; Output: dist\AnyCenter-<version>-windows-x64-setup.exe
 ;
 ; AnyCenter updates itself by running this installer silently with the scope it was

@@ -229,7 +229,7 @@ dependencies = [
 
 [[package]]
 name = "anycenter"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anycenter_catalog",
  "anycenter_native",
@@ -250,7 +250,7 @@ dependencies = [
 
 [[package]]
 name = "anycenter_catalog"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "semver",
  "serde",
@@ -259,7 +259,7 @@ dependencies = [
 
 [[package]]
 name = "anycenter_native"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anycenter_catalog",
  "getrandom 0.3.4",
@@ -276,7 +276,7 @@ dependencies = [
 
 [[package]]
 name = "anycenter_ui_egui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anycenter_catalog",
  "anycenter_native",
@@ -291,7 +291,7 @@ dependencies = [
 
 [[package]]
 name = "anycenter_update"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anycenter_catalog",
  "anycenter_native",
