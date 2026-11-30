@@ -60,6 +60,44 @@ pub fn launch(exe: &Path, args: &[String]) -> std::io::Result<()> {
     cmd.spawn().map(|_| ())
 }
 
+/// Create (or replace) `<Desktop>\<name>.lnk` pointing at `exe`. Uses the WScript.Shell COM
+/// object through PowerShell; the paths travel in environment variables, so no quoting issues.
+/// Returns the shortcut's path.
+pub fn create_desktop_shortcut(name: &str, exe: &Path) -> Result<PathBuf, String> {
+    #[cfg(windows)]
+    {
+        let script = "$ErrorActionPreference='Stop';\
+            $d=[Environment]::GetFolderPath('Desktop');\
+            $p=Join-Path $d ($env:AC_NAME + '.lnk');\
+            $s=(New-Object -ComObject WScript.Shell).CreateShortcut($p);\
+            $s.TargetPath=$env:AC_EXE;\
+            $s.WorkingDirectory=$env:AC_DIR;\
+            $s.IconLocation=$env:AC_EXE + ',0';\
+            $s.Save();\
+            Write-Output $p";
+        let dir = exe.parent().map(|d| d.to_path_buf()).unwrap_or_default();
+        let safe: String = name.chars().filter(|c| !r#"<>:"/\|?*"#.contains(*c)).collect();
+        let out = Command::new("powershell.exe")
+            .args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script])
+            .env("AC_NAME", safe)
+            .env("AC_EXE", exe)
+            .env("AC_DIR", dir)
+            .creation_flags(CREATE_NO_WINDOW)
+            .output()
+            .map_err(|e| e.to_string())?;
+        if !out.status.success() {
+            let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
+            return Err(if err.is_empty() { format!("PowerShell exited with {}", out.status) } else { err });
+        }
+        Ok(PathBuf::from(String::from_utf8_lossy(&out.stdout).trim()))
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = (name, exe);
+        Err("desktop shortcuts are only supported on Windows".into())
+    }
+}
+
 /// Show a file or folder in Explorer.
 pub fn reveal(path: &Path) {
     #[cfg(windows)]

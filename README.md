@@ -25,10 +25,11 @@ It is a single native Rust executable (egui), with no runtime to install.
   rollback, and one install at a time.
 - **Release channels per app.** Stable, Preview (pre-releases) or stay on a version; any older
   version can be installed from the app's page.
-- **Library.** Cards or table view, search (Ctrl+F), filters (installed, updates, not
-  installed, hidden), sorting (suite order, name, recently released, most used), pinning and
-  hiding, release notes, launch options (extra flags), "show in Explorer", reinstall and
-  uninstall.
+- **Library.** Installed apps first, the rest below in grays (in colour on hover). Cards or
+  table view, filters, sorting, and a details page for each app. Search (Ctrl+F) also finds
+  apps by similar products and generic words: "Corel" finds AnyVector, "Snagit" finds
+  AnyCapture. The ⋯ menu offers choose version, release notes, open, show in Explorer, desktop
+  shortcut, reinstall, uninstall, and the app's GitHub repository and releases.
 - **Background updates.** Checks every 1 h / 4 h / day or on demand, notification toasts,
   optional automatic updates, tray icon with "Update all apps", start at login (`--hidden`),
   close to tray.
@@ -39,7 +40,9 @@ It is a single native Rust executable (egui), with no runtime to install.
   `GITHUB_TOKEN`) raises the limit.
 - **Remote catalog.** [`catalog.json`](catalog.json) on the `main` branch can add apps, rename
   them and show announcements without a new AnyCenter release.
-- **English, Português (Brasil) and Español**, following Windows or chosen in Settings.
+- **The Any Suite's 15 languages** (English, 中文(简体), 中文 (繁體), Čeština, Nederlands, Français,
+  Deutsch, Italiano, 日本語, Polski, Português (Brasil), Русский, Español, Svenska, Türkçe),
+  following Windows or chosen from the header or Settings.
 - **Portable mode.** With `portable.txt` next to `anycenter.exe`, settings and downloads stay in
   `AnyCenterData` next to it.
 - Single instance (a second launch brings the window forward), proxies (`HTTPS_PROXY` or the

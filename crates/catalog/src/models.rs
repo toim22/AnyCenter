@@ -405,7 +405,14 @@ pub fn merge_catalog(builtin: Vec<AppDef>, remote: Option<&RemoteCatalog>) -> Ve
                 continue;
             }
             match out.iter_mut().find(|a| a.slug == app.slug) {
-                Some(existing) => *existing = app.clone(),
+                Some(existing) => {
+                    // A catalog.json without keywords keeps the built-in ones.
+                    let keywords = std::mem::take(&mut existing.keywords);
+                    *existing = app.clone();
+                    if existing.keywords.is_empty() {
+                        existing.keywords = keywords;
+                    }
+                }
                 None => out.push(app.clone()),
             }
         }

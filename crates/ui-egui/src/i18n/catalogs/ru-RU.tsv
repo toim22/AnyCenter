@@ -1,0 +1,225 @@
+# Русский. Формат: английский текст<TAB>перевод. Сохраняйте {заполнители}.
+AnyCenter was updated to {version}	AnyCenter обновлён до версии {version}
+The last self-update didn't install: {e}	Последнее обновление AnyCenter не установилось: {e}
+1 update available	Доступно 1 обновление
+{n} updates available	Доступно обновлений: {n}
+Search apps  (Ctrl+F)	Поиск приложений  (Ctrl+F)
+Settings	Настройки
+Show as a list	Показать списком
+Show as cards	Показать карточками
+Checking…	Проверка…
+Refresh	Обновить
+Check for updates (F5)	Проверить обновления (F5)
+Update 1 app	Обновить 1 приложение
+Update {n} apps	Обновить приложения ({n})
+Automatic (Windows language)	Автоматически (язык Windows)
+Language	Язык
+LIBRARY	БИБЛИОТЕКА
+All apps	Все приложения
+Installed	Установленные
+Updates	Обновления
+Not installed	Не установленные
+Hidden	Скрытые
+ANYCENTER	ANYCENTER
+Activity	Активность
+What's new	Что нового
+Update AnyCenter to {version}	Обновить AnyCenter до {version}
+A new version of AnyCenter is available	Доступна новая версия AnyCenter
+GitHub limit hit; back in {min} min	Лимит GitHub исчерпан; повтор через {min} мин
+Offline	Нет сети
+Checked {ago}	Проверено {ago}
+Not checked yet	Ещё не проверялось
+AnyCenter is restarting to finish its update	AnyCenter перезапускается для завершения обновления
+Cancel	Отмена
+AnyCenter couldn't update: {e}	Не удалось обновить AnyCenter: {e}
+Dismiss	Скрыть
+Learn more	Подробнее
+Couldn't check for updates. Showing saved information.	Не удалось проверить обновления. Показаны сохранённые данные.
+Try again	Повторить
+Downloading…	Загрузка…
+Verifying…	Проверка подлинности…
+Reverse order	Обратный порядок
+Sort by	Сортировка
+No apps match your search.	Нет приложений, соответствующих запросу.
+Everything is up to date.	Всё обновлено.
+Nothing here yet.	Здесь пока ничего нет.
+INSTALLED	УСТАНОВЛЕННЫЕ
+NOT INSTALLED	НЕ УСТАНОВЛЕННЫЕ
+Latest {v} · {date}	Последняя {v} · {date}
+No release published yet for this system	Для этой системы ещё нет выпусков
+More options	Другие параметры
+Not installed · latest {v}	Не установлено · последняя {v}
+Update available: {from} → {to}	Доступно обновление: {from} → {to}
+Installed {v} · newer than the latest release	Установлена {v} · новее последнего выпуска
+Installed {v} · up to date	Установлена {v} · актуальная
+running	запущено
+Saved information; GitHub couldn't be reached	Сохранённые данные; GitHub недоступен
+Update to {v}	Обновить до {v}
+Install	Установить
+Open	Открыть
+View on GitHub	Посмотреть на GitHub
+Installing	Установка
+Updating	Обновление
+Reinstalling	Переустановка
+Removing	Удаление
+Queued…	В очереди…
+Downloading {done} of {total}	Загружено {done} из {total}
+Downloading {done}	Загружено {done}
+{t} left	Осталось {t}
+{name} is open. Close it to continue.	Приложение {name} открыто. Закройте его, чтобы продолжить.
+Waiting for other installs…	Ожидание других установок…
+Removing…	Удаление…
+Download paused	Загрузка приостановлена
+Pause	Приостановить
+Resume	Продолжить
+Close {name} and continue	Закрыть {name} и продолжить
+Choose version	Выбрать версию
+pre-release	предварительная
+Release notes	Заметки о выпуске
+Show in Explorer	Показать в проводнике
+Add desktop shortcut	Добавить ярлык на рабочий стол
+Added a {name} shortcut to the desktop	Ярлык {name} добавлен на рабочий стол
+Couldn't add the shortcut: {e}	Не удалось добавить ярлык: {e}
+Reinstall	Переустановить
+Uninstall…	Удалить…
+Website	Веб-сайт
+GitHub repository	Репозиторий GitHub
+All releases	Все выпуски
+App	Приложение
+Installed version	Установленная версия
+Latest	Последняя
+Released	Дата выпуска
+Status	Состояние
+APP DETAILS	СВЕДЕНИЯ О ПРИЛОЖЕНИИ
+Close (Esc)	Закрыть (Esc)
+Next app	Следующее приложение
+Previous app	Предыдущее приложение
+Version {v}	Версия {v}
+WEBSITE	ВЕБ-САЙТ
+RELEASES	ВЫПУСКИ
+FEATURES	ВОЗМОЖНОСТИ
+UPDATE TO {v}	ОБНОВИТЬ ДО {v}
+INSTALL	УСТАНОВИТЬ
+OPEN	ОТКРЫТЬ
+VIEW ON GITHUB	СМОТРЕТЬ НА GITHUB
+LATEST RELEASE	ПОСЛЕДНИЙ ВЫПУСК
+VERSION	ВЕРСИЯ
+RELEASED	ДАТА ВЫПУСКА
+DOWNLOAD	ЗАГРУЗКА
+PLATFORMS	ПЛАТФОРМЫ
+No notes were published with this release.	К этому выпуску не опубликованы заметки.
+UPDATES	ОБНОВЛЕНИЯ
+Stable	Стабильные
+Preview	Предварительные
+Include pre-releases for this app	Включать предварительные версии этого приложения
+Stay on a version	Остаться на версии
+AnyCenter won't offer other versions of this app.	AnyCenter не будет предлагать другие версии этого приложения.
+INSTALLATION	УСТАНОВКА
+for me	для меня
+for everyone	для всех
+Installed {v} · {scope}	Установлена {v} · {scope}
+Opened {n} times from AnyCenter	Запусков из AnyCenter: {n}
+This app is installed both for your account and for everyone.	Это приложение установлено и для вашей учётной записи, и для всех пользователей.
+In progress	Выполняется
+History	История
+Nothing has happened yet in this session.	В этом сеансе пока ничего не происходило.
+Open log file	Открыть файл журнала
+Open downloads folder	Открыть папку загрузок
+Appearance	Оформление
+Theme	Тема
+System	Системная
+Dark	Тёмная
+Light	Светлая
+Check for updates	Проверять обновления
+Check now	Проверить сейчас
+Install updates automatically	Устанавливать обновления автоматически
+Notify me when an update is available	Уведомлять о доступных обновлениях
+Include pre-releases (betas) for all apps	Включать предварительные версии (бета) для всех приложений
+AnyCenter updates	Обновления AnyCenter
+AnyCenter updates itself with its installer.	AnyCenter обновляется с помощью своего установщика.
+AnyCenter updates itself in place (portable copy).	AnyCenter обновляется на месте (портативная копия).
+Installing apps	Установка приложений
+Preferred format	Предпочитаемый формат
+Portable (.zip)	Портативный (.zip)
+Installer (recommended)	Установщик (рекомендуется)
+Updates always use the format an app was installed with.	Обновления всегда используют формат, в котором было установлено приложение.
+Install new apps for everyone on this PC (asks for permission)	Устанавливать новые приложения для всех пользователей этого ПК (запросит разрешение)
+Portable apps folder	Папка портативных приложений
+Browse…	Обзор…
+Default install folder	Папка установки по умолчанию
+Use default	По умолчанию
+Delete installers after installing	Удалять установщики после установки
+Clear downloaded files	Очистить загруженные файлы
+Removed {size} of downloads	Удалено загрузок: {size}
+Startup and tray	Запуск и область уведомлений
+Start AnyCenter when I log in	Запускать AnyCenter при входе в систему
+Couldn't change the login item: {e}	Не удалось изменить автозапуск: {e}
+Keep running in the notification area when the window is closed	Продолжать работу в области уведомлений после закрытия окна
+Catalog	Каталог
+Get new apps and announcements from the AnyCenter repository	Получать новые приложения и объявления из репозитория AnyCenter
+Hide community apps	Скрыть приложения сообщества
+Show all hidden apps	Показать все скрытые приложения
+Advanced	Дополнительно
+Portable mode: settings and downloads are kept next to AnyCenter.	Портативный режим: настройки и загрузки хранятся рядом с AnyCenter.
+Open data folder	Открыть папку данных
+Set ANYCENTER_GITHUB_TOKEN to raise GitHub's request limit.	Задайте ANYCENTER_GITHUB_TOKEN, чтобы повысить лимит запросов к GitHub.
+About	О программе
+Installs, updates and launches the Any Suite.	Устанавливает, обновляет и запускает Any Suite.
+Check for AnyCenter updates	Проверить обновления AnyCenter
+AnyCenter is up to date.	У вас последняя версия AnyCenter.
+Releases	Выпуски
+Report a problem	Сообщить о проблеме
+Uninstall {name}?	Удалить {name}?
+The app will be removed from this PC. Your documents are not touched.	Приложение будет удалено с этого ПК. Ваши документы не будут затронуты.
+Uninstall	Удалить
+Open on GitHub	Открыть на GitHub
+Close	Закрыть
+Update AnyCenter	Обновить AnyCenter
+AnyCenter {version} is available.	Доступна версия AnyCenter {version}.
+You have {version}.	У вас версия {version}.
+You can also update later from the sidebar or from Settings.	Обновить можно и позже — на боковой панели или в настройках.
+Download	Скачать
+Update and restart	Обновить и перезапустить
+Not now	Не сейчас
+What's new in {name}	Что нового в {name}
+Release notes appear here after AnyCenter checks GitHub.	Заметки о выпуске появятся здесь после того, как AnyCenter проверит GitHub.
+installed	установлено
+new	новое
+AnyCenter is still running	AnyCenter всё ещё работает
+It keeps your apps up to date from the notification area. Right-click its icon to quit.	Он поддерживает ваши приложения в актуальном состоянии из области уведомлений. Чтобы выйти, щёлкните его значок правой кнопкой мыши.
+Jan	янв
+Feb	фев
+Mar	мар
+Apr	апр
+May	мая
+Jun	июн
+Jul	июл
+Aug	авг
+Sep	сен
+Oct	окт
+Nov	ноя
+Dec	дек
+{month} {day}, {year}	{day} {month} {year}
+This release has no notes.	В этом выпуске нет заметок.
+just now	только что
+{n} min ago	{n} мин назад
+{n} h ago	{n} ч назад
+{n} d ago	{n} дн. назад
+Suite order	Порядок пакета
+Name	Название
+Recently released	Недавно выпущенные
+Most used	Часто используемые
+Every hour	Каждый час
+Every 4 hours	Каждые 4 часа
+Once a day	Раз в день
+Only when I ask	Только по запросу
+Not available here	Здесь недоступно
+Available	Доступно
+Up to date	Актуально
+Update available	Доступно обновление
+Working…	Выполняется…
+Installer (.exe)	Установщик (.exe)
+Installer (.msi)	Установщик (.msi)
+Design	Дизайн
+Productivity	Продуктивность
+GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	Достигнут часовой лимит GitHub; полные сведения вернутся через {min} мин. Пока показаны сохранённые данные.

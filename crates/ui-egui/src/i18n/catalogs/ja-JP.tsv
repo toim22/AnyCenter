@@ -1,0 +1,225 @@
+# 日本語。形式: 英語テキスト<TAB>翻訳。{プレースホルダー} はそのまま残してください。
+AnyCenter was updated to {version}	AnyCenter を {version} に更新しました
+The last self-update didn't install: {e}	前回の自動更新はインストールされませんでした: {e}
+1 update available	1 件の更新があります
+{n} updates available	{n} 件の更新があります
+Search apps  (Ctrl+F)	アプリを検索  (Ctrl+F)
+Settings	設定
+Show as a list	リスト表示
+Show as cards	カード表示
+Checking…	確認中…
+Refresh	最新の情報に更新
+Check for updates (F5)	更新を確認 (F5)
+Update 1 app	1 個のアプリを更新
+Update {n} apps	{n} 個のアプリを更新
+Automatic (Windows language)	自動 (Windows の言語)
+Language	言語
+LIBRARY	ライブラリ
+All apps	すべてのアプリ
+Installed	インストール済み
+Updates	更新
+Not installed	未インストール
+Hidden	非表示
+ANYCENTER	ANYCENTER
+Activity	アクティビティ
+What's new	新機能
+Update AnyCenter to {version}	AnyCenter を {version} に更新
+A new version of AnyCenter is available	AnyCenter の新しいバージョンがあります
+GitHub limit hit; back in {min} min	GitHub の制限に達しました。{min} 分後に再開します
+Offline	オフライン
+Checked {ago}	{ago}に確認
+Not checked yet	未確認
+AnyCenter is restarting to finish its update	更新を完了するため AnyCenter を再起動しています
+Cancel	キャンセル
+AnyCenter couldn't update: {e}	AnyCenter を更新できませんでした: {e}
+Dismiss	閉じる
+Learn more	詳細情報
+Couldn't check for updates. Showing saved information.	更新を確認できませんでした。保存済みの情報を表示しています。
+Try again	再試行
+Downloading…	ダウンロード中…
+Verifying…	検証中…
+Reverse order	逆順
+Sort by	並べ替え
+No apps match your search.	検索に一致するアプリはありません。
+Everything is up to date.	すべて最新です。
+Nothing here yet.	まだ何もありません。
+INSTALLED	インストール済み
+NOT INSTALLED	未インストール
+Latest {v} · {date}	最新 {v} · {date}
+No release published yet for this system	このシステム向けのリリースはまだありません
+More options	その他のオプション
+Not installed · latest {v}	未インストール · 最新 {v}
+Update available: {from} → {to}	更新があります: {from} → {to}
+Installed {v} · newer than the latest release	インストール済み {v} · 最新リリースより新しい
+Installed {v} · up to date	インストール済み {v} · 最新
+running	実行中
+Saved information; GitHub couldn't be reached	保存済みの情報 (GitHub に接続できませんでした)
+Update to {v}	{v} に更新
+Install	インストール
+Open	開く
+View on GitHub	GitHub で表示
+Installing	インストール中
+Updating	更新中
+Reinstalling	再インストール中
+Removing	削除中
+Queued…	待機中…
+Downloading {done} of {total}	ダウンロード中 {done} / {total}
+Downloading {done}	ダウンロード中 {done}
+{t} left	残り {t}
+{name} is open. Close it to continue.	{name} が開いています。続行するには閉じてください。
+Waiting for other installs…	他のインストールを待機中…
+Removing…	削除中…
+Download paused	ダウンロードを一時停止しました
+Pause	一時停止
+Resume	再開
+Close {name} and continue	{name} を閉じて続行
+Choose version	バージョンを選択
+pre-release	プレリリース
+Release notes	リリース ノート
+Show in Explorer	エクスプローラーで表示
+Add desktop shortcut	デスクトップにショートカットを追加
+Added a {name} shortcut to the desktop	デスクトップに {name} のショートカットを追加しました
+Couldn't add the shortcut: {e}	ショートカットを追加できませんでした: {e}
+Reinstall	再インストール
+Uninstall…	アンインストール…
+Website	Web サイト
+GitHub repository	GitHub リポジトリ
+All releases	すべてのリリース
+App	アプリ
+Installed version	インストール済みのバージョン
+Latest	最新
+Released	リリース日
+Status	状態
+APP DETAILS	アプリの詳細
+Close (Esc)	閉じる (Esc)
+Next app	次のアプリ
+Previous app	前のアプリ
+Version {v}	バージョン {v}
+WEBSITE	WEB サイト
+RELEASES	リリース
+FEATURES	機能
+UPDATE TO {v}	{v} に更新
+INSTALL	インストール
+OPEN	開く
+VIEW ON GITHUB	GITHUB で表示
+LATEST RELEASE	最新リリース
+VERSION	バージョン
+RELEASED	リリース日
+DOWNLOAD	ダウンロード
+PLATFORMS	プラットフォーム
+No notes were published with this release.	このリリースにはノートが公開されていません。
+UPDATES	更新
+Stable	安定版
+Preview	プレビュー
+Include pre-releases for this app	このアプリのプレリリースを含める
+Stay on a version	バージョンを固定
+AnyCenter won't offer other versions of this app.	AnyCenter はこのアプリの他のバージョンを提示しません。
+INSTALLATION	インストール
+for me	自分のみ
+for everyone	すべてのユーザー
+Installed {v} · {scope}	インストール済み {v} · {scope}
+Opened {n} times from AnyCenter	AnyCenter から {n} 回起動
+This app is installed both for your account and for everyone.	このアプリはお使いのアカウントとすべてのユーザーの両方にインストールされています。
+In progress	進行中
+History	履歴
+Nothing has happened yet in this session.	このセッションではまだ何も行われていません。
+Open log file	ログ ファイルを開く
+Open downloads folder	ダウンロード フォルダーを開く
+Appearance	外観
+Theme	テーマ
+System	システム
+Dark	ダーク
+Light	ライト
+Check for updates	更新の確認
+Check now	今すぐ確認
+Install updates automatically	更新を自動的にインストールする
+Notify me when an update is available	更新があるときに通知する
+Include pre-releases (betas) for all apps	すべてのアプリでプレリリース (ベータ版) を含める
+AnyCenter updates	AnyCenter の更新
+AnyCenter updates itself with its installer.	AnyCenter はインストーラーで自身を更新します。
+AnyCenter updates itself in place (portable copy).	AnyCenter はその場で自身を更新します (ポータブル版)。
+Installing apps	アプリのインストール
+Preferred format	優先する形式
+Portable (.zip)	ポータブル (.zip)
+Installer (recommended)	インストーラー (推奨)
+Updates always use the format an app was installed with.	更新には、アプリのインストール時と同じ形式が常に使われます。
+Install new apps for everyone on this PC (asks for permission)	新しいアプリをこの PC のすべてのユーザーにインストールする (許可が必要)
+Portable apps folder	ポータブル アプリのフォルダー
+Browse…	参照…
+Default install folder	既定のインストール先フォルダー
+Use default	既定値を使用
+Delete installers after installing	インストール後にインストーラーを削除する
+Clear downloaded files	ダウンロードしたファイルを消去
+Removed {size} of downloads	ダウンロード {size} を削除しました
+Startup and tray	スタートアップとトレイ
+Start AnyCenter when I log in	ログイン時に AnyCenter を起動する
+Couldn't change the login item: {e}	ログイン項目を変更できませんでした: {e}
+Keep running in the notification area when the window is closed	ウィンドウを閉じても通知領域で実行を続ける
+Catalog	カタログ
+Get new apps and announcements from the AnyCenter repository	AnyCenter リポジトリから新しいアプリとお知らせを取得する
+Hide community apps	コミュニティ アプリを非表示にする
+Show all hidden apps	非表示のアプリをすべて表示
+Advanced	詳細設定
+Portable mode: settings and downloads are kept next to AnyCenter.	ポータブル モード: 設定とダウンロードは AnyCenter と同じ場所に保存されます。
+Open data folder	データ フォルダーを開く
+Set ANYCENTER_GITHUB_TOKEN to raise GitHub's request limit.	GitHub のリクエスト制限を引き上げるには ANYCENTER_GITHUB_TOKEN を設定してください。
+About	バージョン情報
+Installs, updates and launches the Any Suite.	Any Suite のインストール、更新、起動を行います。
+Check for AnyCenter updates	AnyCenter の更新を確認
+AnyCenter is up to date.	AnyCenter は最新です。
+Releases	リリース
+Report a problem	問題を報告
+Uninstall {name}?	{name} をアンインストールしますか?
+The app will be removed from this PC. Your documents are not touched.	アプリはこの PC から削除されます。ドキュメントには影響しません。
+Uninstall	アンインストール
+Open on GitHub	GitHub で開く
+Close	閉じる
+Update AnyCenter	AnyCenter の更新
+AnyCenter {version} is available.	AnyCenter {version} が利用可能です。
+You have {version}.	現在のバージョンは {version} です。
+You can also update later from the sidebar or from Settings.	後でサイドバーまたは設定から更新することもできます。
+Download	ダウンロード
+Update and restart	更新して再起動
+Not now	後で
+What's new in {name}	{name} の新機能
+Release notes appear here after AnyCenter checks GitHub.	AnyCenter が GitHub を確認すると、ここにリリース ノートが表示されます。
+installed	インストール済み
+new	新着
+AnyCenter is still running	AnyCenter は実行中です
+It keeps your apps up to date from the notification area. Right-click its icon to quit.	通知領域からアプリを最新の状態に保ちます。終了するにはアイコンを右クリックしてください。
+Jan	1月
+Feb	2月
+Mar	3月
+Apr	4月
+May	5月
+Jun	6月
+Jul	7月
+Aug	8月
+Sep	9月
+Oct	10月
+Nov	11月
+Dec	12月
+{month} {day}, {year}	{year}年{month}{day}日
+This release has no notes.	このリリースにはノートがありません。
+just now	たった今
+{n} min ago	{n} 分前
+{n} h ago	{n} 時間前
+{n} d ago	{n} 日前
+Suite order	スイートの順序
+Name	名前
+Recently released	最近のリリース
+Most used	よく使う順
+Every hour	1 時間ごと
+Every 4 hours	4 時間ごと
+Once a day	1 日 1 回
+Only when I ask	手動のみ
+Not available here	この環境では利用できません
+Available	利用可能
+Up to date	最新
+Update available	更新あり
+Working…	処理中…
+Installer (.exe)	インストーラー (.exe)
+Installer (.msi)	インストーラー (.msi)
+Design	デザイン
+Productivity	生産性
+GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	GitHub の 1 時間あたりの制限に達しました。詳細は {min} 分後に再び表示されます。それまでは保存済みの情報を表示します。

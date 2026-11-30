@@ -1,0 +1,225 @@
+# Svenska. Format: engelsk text<TAB>översättning. Behåll {platshållarna}.
+AnyCenter was updated to {version}	AnyCenter har uppdaterats till {version}
+The last self-update didn't install: {e}	Den senaste uppdateringen av AnyCenter installerades inte: {e}
+1 update available	1 uppdatering tillgänglig
+{n} updates available	{n} uppdateringar tillgängliga
+Search apps  (Ctrl+F)	Sök appar  (Ctrl+F)
+Settings	Inställningar
+Show as a list	Visa som lista
+Show as cards	Visa som kort
+Checking…	Söker…
+Refresh	Uppdatera
+Check for updates (F5)	Sök efter uppdateringar (F5)
+Update 1 app	Uppdatera 1 app
+Update {n} apps	Uppdatera {n} appar
+Automatic (Windows language)	Automatiskt (Windows-språk)
+Language	Språk
+LIBRARY	BIBLIOTEK
+All apps	Alla appar
+Installed	Installerade
+Updates	Uppdateringar
+Not installed	Inte installerade
+Hidden	Dolda
+ANYCENTER	ANYCENTER
+Activity	Aktivitet
+What's new	Nyheter
+Update AnyCenter to {version}	Uppdatera AnyCenter till {version}
+A new version of AnyCenter is available	En ny version av AnyCenter är tillgänglig
+GitHub limit hit; back in {min} min	GitHub-gränsen nådd; tillbaka om {min} min
+Offline	Offline
+Checked {ago}	Kontrollerat {ago}
+Not checked yet	Inte kontrollerat än
+AnyCenter is restarting to finish its update	AnyCenter startas om för att slutföra uppdateringen
+Cancel	Avbryt
+AnyCenter couldn't update: {e}	AnyCenter kunde inte uppdateras: {e}
+Dismiss	Stäng
+Learn more	Läs mer
+Couldn't check for updates. Showing saved information.	Det gick inte att söka efter uppdateringar. Sparad information visas.
+Try again	Försök igen
+Downloading…	Hämtar…
+Verifying…	Verifierar…
+Reverse order	Omvänd ordning
+Sort by	Sortera efter
+No apps match your search.	Inga appar matchar sökningen.
+Everything is up to date.	Allt är uppdaterat.
+Nothing here yet.	Inget här än.
+INSTALLED	INSTALLERADE
+NOT INSTALLED	INTE INSTALLERADE
+Latest {v} · {date}	Senaste {v} · {date}
+No release published yet for this system	Ingen version har publicerats för det här systemet än
+More options	Fler alternativ
+Not installed · latest {v}	Inte installerad · senaste {v}
+Update available: {from} → {to}	Uppdatering tillgänglig: {from} → {to}
+Installed {v} · newer than the latest release	Installerad {v} · nyare än senaste versionen
+Installed {v} · up to date	Installerad {v} · uppdaterad
+running	körs
+Saved information; GitHub couldn't be reached	Sparad information; det gick inte att nå GitHub
+Update to {v}	Uppdatera till {v}
+Install	Installera
+Open	Öppna
+View on GitHub	Visa på GitHub
+Installing	Installerar
+Updating	Uppdaterar
+Reinstalling	Installerar om
+Removing	Tar bort
+Queued…	I kö…
+Downloading {done} of {total}	Hämtar {done} av {total}
+Downloading {done}	Hämtar {done}
+{t} left	{t} kvar
+{name} is open. Close it to continue.	{name} är öppen. Stäng den för att fortsätta.
+Waiting for other installs…	Väntar på andra installationer…
+Removing…	Tar bort…
+Download paused	Hämtningen har pausats
+Pause	Pausa
+Resume	Återuppta
+Close {name} and continue	Stäng {name} och fortsätt
+Choose version	Välj version
+pre-release	förhandsversion
+Release notes	Viktig information
+Show in Explorer	Visa i Utforskaren
+Add desktop shortcut	Lägg till genväg på skrivbordet
+Added a {name} shortcut to the desktop	En genväg till {name} har lagts till på skrivbordet
+Couldn't add the shortcut: {e}	Det gick inte att lägga till genvägen: {e}
+Reinstall	Installera om
+Uninstall…	Avinstallera…
+Website	Webbplats
+GitHub repository	GitHub-lagringsplats
+All releases	Alla versioner
+App	App
+Installed version	Installerad version
+Latest	Senaste
+Released	Släppt
+Status	Status
+APP DETAILS	APPINFORMATION
+Close (Esc)	Stäng (Esc)
+Next app	Nästa app
+Previous app	Föregående app
+Version {v}	Version {v}
+WEBSITE	WEBBPLATS
+RELEASES	VERSIONER
+FEATURES	FUNKTIONER
+UPDATE TO {v}	UPPDATERA TILL {v}
+INSTALL	INSTALLERA
+OPEN	ÖPPNA
+VIEW ON GITHUB	VISA PÅ GITHUB
+LATEST RELEASE	SENASTE VERSION
+VERSION	VERSION
+RELEASED	SLÄPPT
+DOWNLOAD	HÄMTA
+PLATFORMS	PLATTFORMAR
+No notes were published with this release.	Ingen information publicerades med den här versionen.
+UPDATES	UPPDATERINGAR
+Stable	Stabil
+Preview	Förhandsversion
+Include pre-releases for this app	Inkludera förhandsversioner för den här appen
+Stay on a version	Stanna på en version
+AnyCenter won't offer other versions of this app.	AnyCenter erbjuder inte andra versioner av den här appen.
+INSTALLATION	INSTALLATION
+for me	för mig
+for everyone	för alla
+Installed {v} · {scope}	Installerad {v} · {scope}
+Opened {n} times from AnyCenter	Öppnad {n} gånger från AnyCenter
+This app is installed both for your account and for everyone.	Den här appen är installerad både för ditt konto och för alla.
+In progress	Pågår
+History	Historik
+Nothing has happened yet in this session.	Inget har hänt i den här sessionen än.
+Open log file	Öppna loggfil
+Open downloads folder	Öppna mappen Hämtade filer
+Appearance	Utseende
+Theme	Tema
+System	System
+Dark	Mörkt
+Light	Ljust
+Check for updates	Sök efter uppdateringar
+Check now	Sök nu
+Install updates automatically	Installera uppdateringar automatiskt
+Notify me when an update is available	Meddela mig när en uppdatering är tillgänglig
+Include pre-releases (betas) for all apps	Inkludera förhandsversioner (betaversioner) för alla appar
+AnyCenter updates	AnyCenter-uppdateringar
+AnyCenter updates itself with its installer.	AnyCenter uppdaterar sig själv med sitt installationsprogram.
+AnyCenter updates itself in place (portable copy).	AnyCenter uppdaterar sig själv på plats (portabel kopia).
+Installing apps	Installera appar
+Preferred format	Önskat format
+Portable (.zip)	Portabel (.zip)
+Installer (recommended)	Installationsprogram (rekommenderas)
+Updates always use the format an app was installed with.	Uppdateringar använder alltid det format som appen installerades med.
+Install new apps for everyone on this PC (asks for permission)	Installera nya appar för alla på den här datorn (kräver behörighet)
+Portable apps folder	Mapp för portabla appar
+Browse…	Bläddra…
+Default install folder	Standardmapp för installation
+Use default	Använd standard
+Delete installers after installing	Ta bort installationsprogram efter installation
+Clear downloaded files	Rensa hämtade filer
+Removed {size} of downloads	{size} hämtade filer har tagits bort
+Startup and tray	Start och meddelandefält
+Start AnyCenter when I log in	Starta AnyCenter när jag loggar in
+Couldn't change the login item: {e}	Det gick inte att ändra startobjektet: {e}
+Keep running in the notification area when the window is closed	Fortsätt köras i meddelandefältet när fönstret stängs
+Catalog	Katalog
+Get new apps and announcements from the AnyCenter repository	Hämta nya appar och meddelanden från AnyCenter-lagringsplatsen
+Hide community apps	Dölj communityappar
+Show all hidden apps	Visa alla dolda appar
+Advanced	Avancerat
+Portable mode: settings and downloads are kept next to AnyCenter.	Portabelt läge: inställningar och hämtade filer sparas bredvid AnyCenter.
+Open data folder	Öppna datamappen
+Set ANYCENTER_GITHUB_TOKEN to raise GitHub's request limit.	Ange ANYCENTER_GITHUB_TOKEN för att höja GitHubs gräns för förfrågningar.
+About	Om
+Installs, updates and launches the Any Suite.	Installerar, uppdaterar och startar Any Suite.
+Check for AnyCenter updates	Sök efter uppdateringar av AnyCenter
+AnyCenter is up to date.	AnyCenter är uppdaterat.
+Releases	Versioner
+Report a problem	Rapportera ett problem
+Uninstall {name}?	Avinstallera {name}?
+The app will be removed from this PC. Your documents are not touched.	Appen tas bort från den här datorn. Dina dokument påverkas inte.
+Uninstall	Avinstallera
+Open on GitHub	Öppna på GitHub
+Close	Stäng
+Update AnyCenter	Uppdatera AnyCenter
+AnyCenter {version} is available.	AnyCenter {version} är tillgänglig.
+You have {version}.	Du har {version}.
+You can also update later from the sidebar or from Settings.	Du kan även uppdatera senare från sidofältet eller från Inställningar.
+Download	Hämta
+Update and restart	Uppdatera och starta om
+Not now	Inte nu
+What's new in {name}	Nyheter i {name}
+Release notes appear here after AnyCenter checks GitHub.	Viktig information visas här när AnyCenter har kontrollerat GitHub.
+installed	installerad
+new	ny
+AnyCenter is still running	AnyCenter körs fortfarande
+It keeps your apps up to date from the notification area. Right-click its icon to quit.	Programmet håller dina appar uppdaterade från meddelandefältet. Högerklicka på ikonen för att avsluta.
+Jan	jan
+Feb	feb
+Mar	mar
+Apr	apr
+May	maj
+Jun	jun
+Jul	jul
+Aug	aug
+Sep	sep
+Oct	okt
+Nov	nov
+Dec	dec
+{month} {day}, {year}	{day} {month} {year}
+This release has no notes.	Den här versionen har ingen information.
+just now	nyss
+{n} min ago	för {n} min sedan
+{n} h ago	för {n} h sedan
+{n} d ago	för {n} d sedan
+Suite order	Svitens ordning
+Name	Namn
+Recently released	Nyligen släppta
+Most used	Mest använda
+Every hour	Varje timme
+Every 4 hours	Var 4:e timme
+Once a day	En gång om dagen
+Only when I ask	Bara när jag ber om det
+Not available here	Inte tillgänglig här
+Available	Tillgänglig
+Up to date	Uppdaterad
+Update available	Uppdatering tillgänglig
+Working…	Arbetar…
+Installer (.exe)	Installationsprogram (.exe)
+Installer (.msi)	Installationsprogram (.msi)
+Design	Design
+Productivity	Produktivitet
+GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	GitHubs timgräns har nåtts; fullständig information visas igen om {min} min. Under tiden visas sparad information.

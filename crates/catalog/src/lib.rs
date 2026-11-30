@@ -7,7 +7,9 @@
 
 pub mod apps;
 pub mod models;
+pub mod keywords;
 pub mod paths;
+pub mod search;
 pub mod version;
 
 pub use apps::{builtin_catalog, AppDef, Feature};

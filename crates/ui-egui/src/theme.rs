@@ -105,13 +105,26 @@ pub fn is_dark(ctx: &egui::Context) -> bool {
 /// Adds the bundled monospace font (Hack) as the last fallback of the proportional family,
 /// so arrows and geometric shapes (← → ▾ ◆ ▦ ⋯) that Ubuntu and the emoji fonts lack still
 /// draw instead of showing a missing-glyph box.
-pub fn install_fonts(ctx: &egui::Context) {
+///
+/// Then adds the Windows Chinese/Japanese font of `language` (Microsoft YaHei for every other
+/// language) to the end of every family, so CJK text and the language list (中文, 日本語) draw.
+pub fn install_fonts(ctx: &egui::Context, language: &str) {
     let mut fonts = egui::FontDefinitions::default();
     if fonts.font_data.contains_key("Hack") {
         if let Some(list) = fonts.families.get_mut(&egui::FontFamily::Proportional) {
             if !list.iter().any(|f| f == "Hack") {
                 list.push("Hack".to_owned());
             }
+        }
+    }
+    let (name, file) = crate::i18n::cjk_font(language);
+    let windir = std::env::var_os("WINDIR").map(std::path::PathBuf::from).unwrap_or_else(|| r"C:\Windows".into());
+    if let Ok(bytes) = std::fs::read(windir.join("Fonts").join(file)) {
+        let mut data = egui::FontData::from_owned(bytes);
+        data.index = 1;
+        fonts.font_data.insert(name.to_string(), std::sync::Arc::new(data));
+        for list in fonts.families.values_mut() {
+            list.push(name.to_string());
         }
     }
     ctx.set_fonts(fonts);

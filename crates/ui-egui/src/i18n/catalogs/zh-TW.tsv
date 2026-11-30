@@ -1,0 +1,225 @@
+# 繁體中文。格式: 英文文字<TAB>翻譯。請保留 {預留位置}。
+AnyCenter was updated to {version}	AnyCenter 已更新至 {version}
+The last self-update didn't install: {e}	上次自動更新未能安裝: {e}
+1 update available	有 1 個更新
+{n} updates available	有 {n} 個更新
+Search apps  (Ctrl+F)	搜尋應用程式  (Ctrl+F)
+Settings	設定
+Show as a list	清單檢視
+Show as cards	卡片檢視
+Checking…	正在檢查…
+Refresh	重新整理
+Check for updates (F5)	檢查更新 (F5)
+Update 1 app	更新 1 個應用程式
+Update {n} apps	更新 {n} 個應用程式
+Automatic (Windows language)	自動 (Windows 語言)
+Language	語言
+LIBRARY	媒體櫃
+All apps	所有應用程式
+Installed	已安裝
+Updates	更新
+Not installed	未安裝
+Hidden	已隱藏
+ANYCENTER	ANYCENTER
+Activity	活動
+What's new	新增功能
+Update AnyCenter to {version}	將 AnyCenter 更新至 {version}
+A new version of AnyCenter is available	AnyCenter 有新版本可用
+GitHub limit hit; back in {min} min	已達 GitHub 限制，{min} 分鐘後恢復
+Offline	離線
+Checked {ago}	{ago}檢查
+Not checked yet	尚未檢查
+AnyCenter is restarting to finish its update	AnyCenter 正在重新啟動以完成更新
+Cancel	取消
+AnyCenter couldn't update: {e}	AnyCenter 無法更新: {e}
+Dismiss	關閉
+Learn more	深入了解
+Couldn't check for updates. Showing saved information.	無法檢查更新。正在顯示已儲存的資訊。
+Try again	重試
+Downloading…	正在下載…
+Verifying…	正在驗證…
+Reverse order	反向排序
+Sort by	排序方式
+No apps match your search.	沒有符合搜尋的應用程式。
+Everything is up to date.	全部都是最新版本。
+Nothing here yet.	這裡還沒有內容。
+INSTALLED	已安裝
+NOT INSTALLED	未安裝
+Latest {v} · {date}	最新 {v} · {date}
+No release published yet for this system	尚無適用於此系統的版本
+More options	更多選項
+Not installed · latest {v}	未安裝 · 最新 {v}
+Update available: {from} → {to}	有可用的更新: {from} → {to}
+Installed {v} · newer than the latest release	已安裝 {v} · 比最新版本更新
+Installed {v} · up to date	已安裝 {v} · 已是最新
+running	執行中
+Saved information; GitHub couldn't be reached	已儲存的資訊；無法連線到 GitHub
+Update to {v}	更新至 {v}
+Install	安裝
+Open	開啟
+View on GitHub	在 GitHub 上檢視
+Installing	正在安裝
+Updating	正在更新
+Reinstalling	正在重新安裝
+Removing	正在移除
+Queued…	已排入佇列…
+Downloading {done} of {total}	正在下載 {done} / {total}
+Downloading {done}	正在下載 {done}
+{t} left	剩餘 {t}
+{name} is open. Close it to continue.	{name} 正在執行。請將其關閉以繼續。
+Waiting for other installs…	正在等待其他安裝…
+Removing…	正在移除…
+Download paused	下載已暫停
+Pause	暫停
+Resume	繼續
+Close {name} and continue	關閉 {name} 並繼續
+Choose version	選擇版本
+pre-release	發行前版本
+Release notes	版本資訊
+Show in Explorer	在檔案總管中顯示
+Add desktop shortcut	新增桌面捷徑
+Added a {name} shortcut to the desktop	已在桌面新增 {name} 捷徑
+Couldn't add the shortcut: {e}	無法新增捷徑: {e}
+Reinstall	重新安裝
+Uninstall…	解除安裝…
+Website	網站
+GitHub repository	GitHub 存放庫
+All releases	所有版本
+App	應用程式
+Installed version	已安裝版本
+Latest	最新
+Released	發行日期
+Status	狀態
+APP DETAILS	應用程式詳細資料
+Close (Esc)	關閉 (Esc)
+Next app	下一個應用程式
+Previous app	上一個應用程式
+Version {v}	版本 {v}
+WEBSITE	網站
+RELEASES	版本發行
+FEATURES	功能
+UPDATE TO {v}	更新至 {v}
+INSTALL	安裝
+OPEN	開啟
+VIEW ON GITHUB	在 GITHUB 上檢視
+LATEST RELEASE	最新版本
+VERSION	版本
+RELEASED	發行日期
+DOWNLOAD	下載
+PLATFORMS	平台
+No notes were published with this release.	此版本未發布說明。
+UPDATES	更新
+Stable	穩定版
+Preview	預覽版
+Include pre-releases for this app	包含此應用程式的發行前版本
+Stay on a version	停留在某個版本
+AnyCenter won't offer other versions of this app.	AnyCenter 不會提供此應用程式的其他版本。
+INSTALLATION	安裝
+for me	僅限我
+for everyone	所有使用者
+Installed {v} · {scope}	已安裝 {v} · {scope}
+Opened {n} times from AnyCenter	已從 AnyCenter 開啟 {n} 次
+This app is installed both for your account and for everyone.	此應用程式同時安裝於您的帳戶與所有使用者。
+In progress	進行中
+History	歷程記錄
+Nothing has happened yet in this session.	此工作階段中尚無任何活動。
+Open log file	開啟記錄檔
+Open downloads folder	開啟下載資料夾
+Appearance	外觀
+Theme	佈景主題
+System	系統
+Dark	深色
+Light	淺色
+Check for updates	檢查更新
+Check now	立即檢查
+Install updates automatically	自動安裝更新
+Notify me when an update is available	有可用的更新時通知我
+Include pre-releases (betas) for all apps	為所有應用程式包含發行前版本 (Beta 版)
+AnyCenter updates	AnyCenter 更新
+AnyCenter updates itself with its installer.	AnyCenter 會透過其安裝程式自我更新。
+AnyCenter updates itself in place (portable copy).	AnyCenter 會就地自我更新 (可攜式版本)。
+Installing apps	安裝應用程式
+Preferred format	慣用格式
+Portable (.zip)	可攜式 (.zip)
+Installer (recommended)	安裝程式 (建議)
+Updates always use the format an app was installed with.	更新一律使用應用程式安裝時的格式。
+Install new apps for everyone on this PC (asks for permission)	為這台電腦上的所有使用者安裝新應用程式 (需要權限)
+Portable apps folder	可攜式應用程式資料夾
+Browse…	瀏覽…
+Default install folder	預設安裝資料夾
+Use default	使用預設值
+Delete installers after installing	安裝後刪除安裝程式
+Clear downloaded files	清除已下載的檔案
+Removed {size} of downloads	已移除 {size} 的下載內容
+Startup and tray	啟動與系統匣
+Start AnyCenter when I log in	登入時啟動 AnyCenter
+Couldn't change the login item: {e}	無法變更登入項目: {e}
+Keep running in the notification area when the window is closed	關閉視窗後繼續在通知區域執行
+Catalog	目錄
+Get new apps and announcements from the AnyCenter repository	從 AnyCenter 存放庫取得新應用程式與公告
+Hide community apps	隱藏社群應用程式
+Show all hidden apps	顯示所有隱藏的應用程式
+Advanced	進階
+Portable mode: settings and downloads are kept next to AnyCenter.	可攜式模式: 設定與下載內容會保存在 AnyCenter 所在位置。
+Open data folder	開啟資料資料夾
+Set ANYCENTER_GITHUB_TOKEN to raise GitHub's request limit.	設定 ANYCENTER_GITHUB_TOKEN 以提高 GitHub 的要求限制。
+About	關於
+Installs, updates and launches the Any Suite.	安裝、更新並啟動 Any Suite。
+Check for AnyCenter updates	檢查 AnyCenter 更新
+AnyCenter is up to date.	AnyCenter 已是最新版本。
+Releases	版本發行
+Report a problem	回報問題
+Uninstall {name}?	要解除安裝 {name} 嗎?
+The app will be removed from this PC. Your documents are not touched.	此應用程式將從這台電腦移除。您的文件不會受到影響。
+Uninstall	解除安裝
+Open on GitHub	在 GitHub 上開啟
+Close	關閉
+Update AnyCenter	更新 AnyCenter
+AnyCenter {version} is available.	AnyCenter {version} 現已推出。
+You have {version}.	您目前的版本是 {version}。
+You can also update later from the sidebar or from Settings.	您也可以稍後從側邊欄或設定中更新。
+Download	下載
+Update and restart	更新並重新啟動
+Not now	稍後再說
+What's new in {name}	{name} 的新增功能
+Release notes appear here after AnyCenter checks GitHub.	AnyCenter 檢查 GitHub 後，版本資訊會顯示在這裡。
+installed	已安裝
+new	新
+AnyCenter is still running	AnyCenter 仍在執行
+It keeps your apps up to date from the notification area. Right-click its icon to quit.	它會在通知區域讓您的應用程式保持最新。若要結束，請以滑鼠右鍵按一下其圖示。
+Jan	1月
+Feb	2月
+Mar	3月
+Apr	4月
+May	5月
+Jun	6月
+Jul	7月
+Aug	8月
+Sep	9月
+Oct	10月
+Nov	11月
+Dec	12月
+{month} {day}, {year}	{year}年{month}{day}日
+This release has no notes.	此版本沒有說明。
+just now	剛剛
+{n} min ago	{n} 分鐘前
+{n} h ago	{n} 小時前
+{n} d ago	{n} 天前
+Suite order	套件順序
+Name	名稱
+Recently released	最近發行
+Most used	最常使用
+Every hour	每小時
+Every 4 hours	每 4 小時
+Once a day	每天一次
+Only when I ask	僅在我要求時
+Not available here	此處無法使用
+Available	可用
+Up to date	已是最新
+Update available	有可用的更新
+Working…	正在處理…
+Installer (.exe)	安裝程式 (.exe)
+Installer (.msi)	安裝程式 (.msi)
+Design	設計
+Productivity	生產力
+GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	已達 GitHub 每小時限制，完整詳細資料將在 {min} 分鐘後恢復。在此期間會顯示已儲存的資訊。

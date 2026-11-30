@@ -57,8 +57,11 @@ enum Page {
 
 enum Dialog {
     ConfirmUninstall(String),
-    LaunchOptions(String, String),
     Notes { title: String, body: String, url: String },
+    /// Offered once per session when a newer AnyCenter is published.
+    LauncherUpdate(anycenter_catalog::Release),
+    /// AnyCenter's release notes, newest first.
+    WhatsNew,
 }
 
 #[derive(Default)]
@@ -95,16 +98,30 @@ pub struct LauncherApp {
     last_title: String,
     logo: TextureHandle,
     icons: HashMap<String, TextureHandle>,
+    /// Grayscale copies for apps that aren't installed.
+    icons_gray: HashMap<String, TextureHandle>,
     self_update: Arc<Mutex<SelfUpdateUi>>,
     self_update_control: Arc<AtomicU8>,
     update_mode: Mode,
-    launcher_banner_dismissed: bool,
+    /// The "AnyCenter X is available" dialog was offered this session.
+    launcher_prompted: bool,
     applied_theme: Option<ThemeChoice>,
     applied_language: String,
 }
 
 fn load_png(ctx: &egui::Context, name: &str, bytes: &[u8]) -> Option<TextureHandle> {
-    let img = image::load_from_memory(bytes).ok()?.to_rgba8();
+    load_png_with(ctx, name, bytes, false)
+}
+
+fn load_png_with(ctx: &egui::Context, name: &str, bytes: &[u8], gray: bool) -> Option<TextureHandle> {
+    let mut img = image::load_from_memory(bytes).ok()?.to_rgba8();
+    if gray {
+        for px in img.pixels_mut() {
+            let [r, g, b, a] = px.0;
+            let l = (0.299 * r as f32 + 0.587 * g as f32 + 0.114 * b as f32) as u8;
+            px.0 = [l, l, l, a];
+        }
+    }
     let size = [img.width() as usize, img.height() as usize];
     let color = egui::ColorImage::from_rgba_unmultiplied(size, img.as_raw());
     Some(ctx.load_texture(name, color, egui::TextureOptions::LINEAR))
@@ -122,11 +139,15 @@ impl LauncherApp {
         let ctx = &cc.egui_ctx;
         i18n::set_language(&init.settings.language);
         theme::apply(ctx, init.settings.theme);
-        theme::install_fonts(ctx);
+        theme::install_fonts(ctx, i18n::resolve(&init.settings.language));
         let logo = load_png(ctx, "logo", LOGO_PNG).expect("embedded logo");
         let icons = BUNDLED_ICONS
             .iter()
             .filter_map(|(slug, bytes)| load_png(ctx, slug, bytes).map(|t| (slug.to_string(), t)))
+            .collect();
+        let icons_gray = BUNDLED_ICONS
+            .iter()
+            .filter_map(|(slug, bytes)| load_png_with(ctx, &format!("{slug}-gray"), bytes, true).map(|t| (slug.to_string(), t)))
             .collect();
         let mut toasts = Vec::new();
         match &init.last_self_update {
@@ -167,10 +188,11 @@ impl LauncherApp {
             last_title: String::new(),
             logo,
             icons,
+            icons_gray,
             self_update: Arc::new(Mutex::new(SelfUpdateUi::default())),
             self_update_control: Arc::new(AtomicU8::new(0)),
             update_mode,
-            launcher_banner_dismissed: false,
+            launcher_prompted: false,
             applied_theme: Some(theme_choice),
             applied_language: language,
         }
@@ -275,10 +297,6 @@ impl LauncherApp {
         }
     }
 
-    fn icon_for(&self, slug: &str) -> Option<&TextureHandle> {
-        self.icons.get(slug)
-    }
-
     // -----------------------------------------------------------------------
     // Frame
     // -----------------------------------------------------------------------
@@ -373,10 +391,11 @@ impl LauncherApp {
                     };
                     self.changed();
                 }
+                self.language_picker(ui, "header-lang");
                 if self.model.checking {
                     ui.add(egui::Spinner::new().size(16.0));
                     ui.label(RichText::new(t("Checking…")).weak());
-                } else if ui.button("⟳").on_hover_text(t("Check for updates (F5)")).clicked() {
+                } else if ui.button(format!("⟳ {}", t("Refresh"))).on_hover_text(t("Check for updates (F5)")).clicked() {
                     self.send(Command::Refresh { force: true });
                 }
                 let n = self.model.updates().len();
@@ -388,6 +407,31 @@ impl LauncherApp {
                 }
             });
         });
+    }
+
+    /// Language list (also in Settings). Shows the language in use, in its own words.
+    fn language_picker(&mut self, ui: &mut egui::Ui, id: &str) {
+        let shown = if self.settings.language == "auto" {
+            format!("🌐 {}", i18n::language_for("auto").label)
+        } else {
+            format!("🌐 {}", i18n::language_for(&self.settings.language).label)
+        };
+        let before = self.settings.language.clone();
+        egui::ComboBox::from_id_salt(id).selected_text(shown).show_ui(ui, |ui| {
+            ui.selectable_value(&mut self.settings.language, "auto".to_string(), t("Automatic (Windows language)"));
+            ui.separator();
+            for l in i18n::LANGUAGES {
+                let selected = self.settings.language != "auto" && i18n::resolve(&self.settings.language) == l.code;
+                if ui.selectable_label(selected, l.label).clicked() {
+                    self.settings.language = l.code.to_string();
+                }
+            }
+        })
+        .response
+        .on_hover_text(t("Language"));
+        if self.settings.language != before {
+            self.changed();
+        }
     }
 
     fn nav(&mut self, ui: &mut egui::Ui) {
@@ -431,9 +475,23 @@ impl LauncherApp {
             ui.horizontal(|ui| {
                 ui.hyperlink_to(RichText::new("GitHub").small(), format!("https://github.com/{LAUNCHER_REPO}"));
                 ui.label(RichText::new(format!("v{}", launcher_version())).small().weak());
+                if ui.link(RichText::new(t("What's new")).small()).clicked() {
+                    self.dialog = Some(Dialog::WhatsNew);
+                }
             });
             let status = self.check_status_line();
             ui.label(RichText::new(status).small().weak());
+            // A declined AnyCenter update stays one click away here.
+            let running = self.self_update.lock().map(|s| s.running).unwrap_or(false);
+            if let Some(latest) = self.model.launcher.latest.clone().filter(|_| self.model.launcher.update_available() && !running) {
+                ui.add_space(4.0);
+                if nav_item(ui, "⬆", &tf("Update AnyCenter to {version}", &[("version", &latest.version)]), None, false, false)
+                    .on_hover_text(t("A new version of AnyCenter is available"))
+                    .clicked()
+                {
+                    self.dialog = Some(Dialog::LauncherUpdate(latest));
+                }
+            }
         });
     }
 
@@ -498,39 +556,22 @@ impl LauncherApp {
                     self.self_update_control.store(anycenter_native::http::CANCEL, Ordering::Relaxed);
                 }
             });
-        } else if launcher.update_available() && !self.launcher_banner_dismissed {
-            let latest = launcher.latest.clone().unwrap_or_else(unreachable_release);
-            banner(ui, ACCENT_2, |ui| {
-                ui.label(RichText::new("✨").size(16.0));
-                ui.label(RichText::new(tf("AnyCenter {version} is available.", &[("version", &latest.version)])).strong());
-                if let Some((_, _, _, _, Some(err), _)) = &su {
-                    ui.label(RichText::new(err).color(DANGER).small());
+        } else if launcher.update_available() {
+            // On opening AnyCenter (once the first check found it), offer the new version once.
+            // Declining leaves "Update AnyCenter" in the sidebar and in Settings.
+            if !self.launcher_prompted && self.dialog.is_none() {
+                self.launcher_prompted = true;
+                if let Some(latest) = launcher.latest.clone() {
+                    self.dialog = Some(Dialog::LauncherUpdate(latest));
                 }
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if ui.button(t("Later")).clicked() {
-                        self.launcher_banner_dismissed = true;
-                    }
-                    if ui.button(t("What's new")).clicked() {
-                        self.dialog = Some(Dialog::Notes {
-                            title: format!("AnyCenter {}", latest.version),
-                            body: latest.notes.clone(),
-                            url: latest.html_url.clone(),
-                        });
-                    }
-                    match &self.update_mode {
-                        Mode::Unsupported(why) => {
-                            if ui.add(primary_button(&t("Download"), ACCENT_2)).on_hover_text(why).clicked() {
-                                let _ = webbrowser::open(&latest.html_url);
-                            }
-                        }
-                        _ => {
-                            if ui.add(primary_button(&t("Update and restart"), ACCENT_2)).clicked() {
-                                self.start_self_update(ui.ctx(), latest.clone());
-                            }
-                        }
-                    }
+            }
+            if let Some((_, _, _, _, Some(err), _)) = &su {
+                let err = err.clone();
+                banner(ui, DANGER, |ui| {
+                    ui.label("⚠");
+                    ui.label(tf("AnyCenter couldn't update: {e}", &[("e", &err)]));
                 });
-            });
+            }
         }
 
         // Notices from the remote catalog.
@@ -642,7 +683,7 @@ impl LauncherApp {
     // -----------------------------------------------------------------------
 
     fn visible_apps(&self) -> Vec<AppView> {
-        let q = self.search.trim().to_lowercase();
+        let q = self.search.trim();
         let mut apps: Vec<AppView> = self
             .model
             .apps
@@ -659,13 +700,7 @@ impl LauncherApp {
                 }
             })
             .filter(|a| !(self.settings.hide_community_apps && a.def.community))
-            .filter(|a| {
-                q.is_empty()
-                    || a.def.name.to_lowercase().contains(&q)
-                    || a.def.tagline.to_lowercase().contains(&q)
-                    || a.def.category.to_lowercase().contains(&q)
-                    || a.def.summary.to_lowercase().contains(&q)
-            })
+            .filter(|a| anycenter_catalog::search::matches(&a.def, q))
             .cloned()
             .collect();
         let launches = |a: &AppView| self.settings.launches.get(&a.def.slug).copied().unwrap_or(0);
@@ -689,9 +724,15 @@ impl LauncherApp {
         if self.settings.sort_descending {
             apps.reverse();
         }
-        // Pinned apps first.
-        apps.sort_by_key(|a| !self.settings.is_pinned(&a.def.slug));
         apps
+    }
+
+    /// The apps in the order the library shows them (installed first), for the details
+    /// view's previous/next buttons.
+    fn library_order(&self) -> Vec<String> {
+        let apps = self.visible_apps();
+        let (inst, not): (Vec<_>, Vec<_>) = apps.into_iter().partition(|a| a.installed.is_some());
+        inst.into_iter().chain(not).map(|a| a.def.slug).collect()
     }
 
     fn library(&mut self, ui: &mut egui::Ui) {
@@ -743,9 +784,26 @@ impl LauncherApp {
             return;
         }
 
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| match self.settings.view {
-            ViewMode::Grid => self.grid(ui, &apps),
-            ViewMode::Table => self.table(ui, &apps),
+        // Installed apps above, the ones not installed yet below.
+        let (installed, not_installed): (Vec<AppView>, Vec<AppView>) =
+            apps.into_iter().partition(|a| a.installed.is_some());
+        let sections = [(t("INSTALLED"), installed), (t("NOT INSTALLED"), not_installed)];
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+            let mut first = true;
+            for (title, list) in sections {
+                if list.is_empty() {
+                    continue;
+                }
+                if !first {
+                    ui.add_space(14.0);
+                }
+                first = false;
+                section_label(ui, &title, list.len());
+                match self.settings.view {
+                    ViewMode::Grid => self.grid(ui, &list),
+                    ViewMode::Table => self.table(ui, &list),
+                }
+            }
         });
     }
 
@@ -769,15 +827,17 @@ impl LauncherApp {
         }
     }
 
-    fn app_icon(&self, ui: &mut egui::Ui, a: &AppView, size: f32) {
-        match self.icon_for(&a.def.slug) {
+    /// App icon; `color` false draws it in grayscale (apps that aren't installed).
+    fn app_icon(&self, ui: &mut egui::Ui, a: &AppView, size: f32, color: bool) {
+        let tex = if color { self.icons.get(&a.def.slug) } else { self.icons_gray.get(&a.def.slug) };
+        match tex {
             Some(tex) => {
                 ui.add(egui::Image::new(tex).fit_to_exact_size(Vec2::splat(size)).corner_radius((size * 0.22) as u8));
             }
             None => {
                 let (rect, _) = ui.allocate_exact_size(Vec2::splat(size), Sense::hover());
-                let (r, g, b) = a.def.accent_rgb();
-                ui.painter().rect_filled(rect, size * 0.22, Color32::from_rgb(r, g, b));
+                let accent = app_accent(a, color);
+                ui.painter().rect_filled(rect, size * 0.22, accent);
                 ui.painter().text(
                     rect.center(),
                     egui::Align2::CENTER_CENTER,
@@ -790,61 +850,78 @@ impl LauncherApp {
     }
 
     fn card(&mut self, ui: &mut egui::Ui, a: &AppView) {
-        let dark = theme::is_dark(ui.ctx());
-        let p = palette(dark);
-        let (r, g, b) = a.def.accent_rgb();
-        let accent = Color32::from_rgb(r, g, b);
-        let resp = egui::Frame::new()
-            .fill(p.card)
-            .stroke(Stroke::new(1.0_f32, p.border))
-            .corner_radius(CornerRadius::same(14))
-            .inner_margin(Margin::same(16))
-            .show(ui, |ui| {
-                ui.set_min_height(176.0);
-                ui.horizontal(|ui| {
-                    self.app_icon(ui, a, 52.0);
-                    ui.vertical(|ui| {
-                        ui.horizontal(|ui| {
-                            ui.label(RichText::new(&a.def.name).size(17.0).strong());
-                            if self.settings.is_pinned(&a.def.slug) {
-                                ui.label(RichText::new("📌").small());
-                            }
+        let p = palette(theme::is_dark(ui.ctx()));
+        let installed = a.installed.is_some();
+        // The card's background takes the click; buttons inside it are on top and keep theirs,
+        // so a single click opens the details and the ⋯ menu opens with one click too.
+        let resp = ui.scope_builder(egui::UiBuilder::new().id_salt(("card", &a.def.slug)).sense(Sense::click()), |ui| {
+            let hovered = ui.response().contains_pointer();
+            // Apps that aren't installed are drawn in grays until the pointer is on them.
+            let colored = installed || hovered;
+            let accent = app_accent(a, colored);
+            let frame = egui::Frame::new()
+                .fill(if hovered { p.card_hover } else { p.card })
+                .stroke(Stroke::new(1.0_f32, if hovered { accent.gamma_multiply(0.8) } else { p.border }))
+                .corner_radius(CornerRadius::same(14))
+                .inner_margin(Margin::same(16))
+                .show(ui, |ui| {
+                    ui.set_min_height(176.0);
+                    ui.horizontal(|ui| {
+                        self.app_icon(ui, a, 52.0, colored);
+                        ui.vertical(|ui| {
+                            let name = RichText::new(&a.def.name).size(17.0).strong();
+                            ui.label(if colored { name } else { name.color(p.weak) });
+                            ui.label(RichText::new(&a.def.tagline).weak());
                         });
-                        ui.label(RichText::new(&a.def.tagline).weak());
+                        ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                            self.more_button(ui, a);
+                        });
                     });
-                    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-                        ui.menu_button(RichText::new("⋯").size(18.0), |ui| self.app_menu(ui, a));
-                    });
-                });
-                ui.add_space(6.0);
-                self.status_line(ui, a);
-                ui.add_space(4.0);
-                if a.job.is_some() {
-                    self.job_ui(ui, a);
-                } else {
-                    if let Some(e) = &a.error {
-                        ui.label(RichText::new(format!("⚠ {e}")).color(DANGER).small());
+                    ui.add_space(6.0);
+                    self.release_line(ui, a);
+                    if installed || a.job.is_some() {
+                        self.status_line(ui, a);
                     }
-                    ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
-                        ui.horizontal(|ui| {
-                            self.primary_action(ui, a, accent);
-                            if ui.button(t("Details")).clicked() {
-                                self.page = Page::Details(a.def.slug.clone());
-                            }
+                    ui.add_space(4.0);
+                    if a.job.is_some() {
+                        self.job_ui(ui, a);
+                    } else {
+                        if let Some(e) = &a.error {
+                            ui.label(RichText::new(format!("⚠ {e}")).color(DANGER).small());
+                        }
+                        ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
+                            ui.horizontal(|ui| self.primary_action(ui, a, accent));
                         });
-                    });
-                }
-            });
-        // Accent strip on the left edge.
-        let rect = resp.response.rect;
-        ui.painter().rect_filled(
-            egui::Rect::from_min_size(rect.min + Vec2::new(0.0, 18.0), Vec2::new(3.0, 34.0)),
-            2.0,
-            accent,
-        );
-        if resp.response.interact(Sense::click()).double_clicked() {
+                    }
+                });
+            // Accent strip on the left edge.
+            let rect = frame.response.rect;
+            ui.painter().rect_filled(
+                egui::Rect::from_min_size(rect.min + Vec2::new(0.0, 18.0), Vec2::new(3.0, 34.0)),
+                2.0,
+                accent,
+            );
+        });
+        if resp.response.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
             self.page = Page::Details(a.def.slug.clone());
         }
+    }
+
+    /// "Latest 0.6.1 · Nov 11, 2026": the newest release, installed or not.
+    fn release_line(&self, ui: &mut egui::Ui, a: &AppView) {
+        let text = match (&a.target, a.status()) {
+            (Some(r), _) => tf("Latest {v} · {date}", &[("v", &r.version), ("date", &pretty_date(&r.published_at))]),
+            (None, Status::Checking) => t("Checking…"),
+            (None, _) => t("No release published yet for this system"),
+        };
+        ui.label(RichText::new(text).small().weak());
+    }
+
+    /// The ⋯ button and its menu.
+    fn more_button(&mut self, ui: &mut egui::Ui, a: &AppView) {
+        ui.menu_button(RichText::new("⋯").size(18.0), |ui| self.app_menu(ui, a))
+            .response
+            .on_hover_text(t("More options"));
     }
 
     fn status_line(&self, ui: &mut egui::Ui, a: &AppView) {
@@ -994,31 +1071,66 @@ impl LauncherApp {
         });
     }
 
+    /// The release notes of the installed version (or the latest one when the app isn't installed).
+    fn notes_release<'a>(&self, a: &'a AppView) -> Option<&'a anycenter_catalog::Release> {
+        match &a.installed {
+            Some(i) => a
+                .releases
+                .iter()
+                .find(|r| anycenter_catalog::version::same(&r.version, &i.version))
+                .or(a.target.as_ref()),
+            None => a.target.as_ref(),
+        }
+    }
+
+    fn show_notes(&mut self, a: &AppView, r: &anycenter_catalog::Release) {
+        self.dialog = Some(Dialog::Notes {
+            title: format!("{} {}", a.def.name, r.version),
+            body: r.notes.clone(),
+            url: r.html_url.clone(),
+        });
+    }
+
+    /// The ⋯ menu of an app (cards, list and details view).
     fn app_menu(&mut self, ui: &mut egui::Ui, a: &AppView) {
+        ui.set_min_width(210.0);
         let slug = a.def.slug.clone();
-        if ui.button(t("Details")).clicked() {
-            self.page = Page::Details(slug.clone());
-            ui.close_menu();
-        }
-        if let Some(r) = &a.target {
-            if ui.button(t("Release notes")).clicked() {
-                self.dialog = Some(Dialog::Notes {
-                    title: format!("{} {}", a.def.name, r.version),
-                    body: r.notes.clone(),
-                    url: r.html_url.clone(),
+        let idle = a.job.is_none();
+
+        // Choose version: install any published version (downgrade or a pre-release).
+        ui.add_enabled_ui(idle && !a.releases.is_empty(), |ui| {
+            ui.menu_button(t("Choose version"), |ui| {
+                ui.set_min_width(220.0);
+                let installed_v = a.installed.as_ref().map(|i| i.version.clone());
+                egui::ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
+                    for r in a.releases.iter().take(30) {
+                        let is_installed =
+                            installed_v.as_deref().is_some_and(|v| anycenter_catalog::version::same(v, &r.version));
+                        let mut label = format!("{}   {}", r.version, pretty_date(&r.published_at));
+                        if r.prerelease {
+                            label.push_str(&format!("  · {}", t("pre-release")));
+                        }
+                        if is_installed {
+                            label = format!("✔ {label}");
+                        }
+                        let resp = ui.add_enabled(!is_installed, egui::Button::new(label).frame(false));
+                        if resp.clicked() {
+                            self.send(Command::Install { slug: slug.clone(), version: Some(r.version.clone()), kind: None });
+                            ui.close_menu();
+                        }
+                    }
                 });
+            });
+        });
+        if let Some(r) = self.notes_release(a).cloned() {
+            if ui.button(t("Release notes")).clicked() {
+                self.show_notes(a, &r);
                 ui.close_menu();
             }
         }
-        ui.separator();
-        if let Some(i) = &a.installed {
-            if i.exe.is_some() && ui.button(t("Open")).clicked() {
+        if let Some(i) = a.installed.clone() {
+            if ui.add_enabled(i.exe.is_some(), egui::Button::new(t("Open"))).clicked() {
                 self.send(Command::Launch { slug: slug.clone() });
-                ui.close_menu();
-            }
-            if ui.button(t("Launch options…")).clicked() {
-                let flags = self.settings.launch_flags.get(&slug).cloned().unwrap_or_default();
-                self.dialog = Some(Dialog::LaunchOptions(slug.clone(), flags));
                 ui.close_menu();
             }
             if ui.button(t("Show in Explorer")).clicked() {
@@ -1026,43 +1138,38 @@ impl LauncherApp {
                 anycenter_native::process::reveal(&target);
                 ui.close_menu();
             }
-            if a.job.is_none() && ui.button(t("Reinstall")).clicked() {
+            if ui.add_enabled(i.exe.is_some(), egui::Button::new(t("Add desktop shortcut"))).clicked() {
+                if let Some(exe) = &i.exe {
+                    match anycenter_native::process::create_desktop_shortcut(&a.def.name, exe) {
+                        Ok(_) => self.toast(tf("Added a {name} shortcut to the desktop", &[("name", &a.def.name)]), false),
+                        Err(e) => self.toast(tf("Couldn't add the shortcut: {e}", &[("e", &e)]), true),
+                    }
+                }
+                ui.close_menu();
+            }
+            if ui.add_enabled(idle, egui::Button::new(t("Reinstall"))).clicked() {
                 self.send(Command::Reinstall { slug: slug.clone() });
                 ui.close_menu();
             }
-            if a.job.is_none() && ui.button(RichText::new(t("Uninstall…")).color(DANGER)).clicked() {
+            ui.separator();
+            if ui.add_enabled(idle, egui::Button::new(RichText::new(t("Uninstall…")).color(DANGER))).clicked() {
                 self.dialog = Some(Dialog::ConfirmUninstall(slug.clone()));
                 ui.close_menu();
             }
-            ui.separator();
-        }
-        let pinned = self.settings.is_pinned(&slug);
-        if ui.button(if pinned { t("Unpin") } else { t("Pin to top") }).clicked() {
-            if pinned {
-                self.settings.pinned.retain(|s| s != &slug);
-            } else {
-                self.settings.pinned.push(slug.clone());
-            }
-            self.changed();
-            ui.close_menu();
-        }
-        let hidden = self.settings.is_hidden(&slug);
-        if ui.button(if hidden { t("Show in library") } else { t("Hide from library") }).clicked() {
-            if hidden {
-                self.settings.hidden.retain(|s| s != &slug);
-            } else {
-                self.settings.hidden.push(slug.clone());
-            }
-            self.changed();
-            ui.close_menu();
         }
         ui.separator();
-        if ui.button(t("Open on GitHub")).clicked() {
+        if let Some(home) = a.def.homepage.clone() {
+            if ui.button(t("Website")).clicked() {
+                let _ = webbrowser::open(&home);
+                ui.close_menu();
+            }
+        }
+        if ui.button(t("GitHub repository")).clicked() {
             let _ = webbrowser::open(&a.def.github_url());
             ui.close_menu();
         }
-        if ui.button(t("Report a problem")).clicked() {
-            let _ = webbrowser::open(&a.def.issues_url());
+        if ui.button(t("All releases")).clicked() {
+            let _ = webbrowser::open(&a.def.releases_url());
             ui.close_menu();
         }
     }
@@ -1087,7 +1194,7 @@ impl LauncherApp {
                         ui.end_row();
                         for a in apps {
                             ui.horizontal(|ui| {
-                                self.app_icon(ui, a, 26.0);
+                                self.app_icon(ui, a, 26.0, a.installed.is_some());
                                 if ui.link(RichText::new(&a.def.name).strong()).clicked() {
                                     self.page = Page::Details(a.def.slug.clone());
                                 }
@@ -1121,112 +1228,234 @@ impl LauncherApp {
             self.page = Page::Library;
             return;
         };
-        let p = palette(theme::is_dark(ui.ctx()));
-        let (r, g, b) = a.def.accent_rgb();
-        let accent = Color32::from_rgb(r, g, b);
-        if ui.link(format!("← {}", t("Library"))).clicked() {
-            self.page = Page::Library;
-        }
-        ui.add_space(6.0);
+        let dark = theme::is_dark(ui.ctx());
+        let p = palette(dark);
+        let accent = app_accent(&a, true);
+        let order = self.library_order();
+        let pos = order.iter().position(|s| s == slug);
+        let step = |d: isize| -> Option<String> {
+            let n = order.len() as isize;
+            if n < 2 {
+                return None;
+            }
+            let i = pos.map(|i| i as isize).unwrap_or(0);
+            Some(order[((i + d) % n + n) as usize % n as usize].clone())
+        };
+
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            // Header.
-            egui::Frame::new()
-                .fill(p.card)
+            // ── Header band ────────────────────────────────────────────────────────
+            let band = egui::Frame::new()
+                .fill(if dark { Color32::from_rgb(20, 27, 44) } else { p.panel })
                 .stroke(Stroke::new(1.0_f32, p.border))
-                .corner_radius(16)
-                .inner_margin(Margin::same(20))
+                .inner_margin(Margin { left: 22, right: 22, top: 18, bottom: 20 })
                 .show(ui, |ui| {
                     ui.set_width(ui.available_width());
                     ui.horizontal(|ui| {
-                        self.app_icon(ui, &a, 96.0);
-                        ui.add_space(8.0);
-                        ui.vertical(|ui| {
-                            ui.label(RichText::new(&a.def.name).size(28.0).strong());
-                            ui.label(RichText::new(&a.def.tagline).size(15.0).weak());
-                            ui.add_space(4.0);
-                            ui.horizontal_wrapped(|ui| {
-                                if !a.def.category.is_empty() {
-                                    chip(ui, &t(&a.def.category), accent);
+                        ui.label(caps(&t("APP DETAILS"), p.weak));
+                        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                            if square_button(ui, "×").on_hover_text(t("Close (Esc)")).clicked() {
+                                self.page = Page::Library;
+                            }
+                            let next = step(1);
+                            if ui.add_enabled_ui(next.is_some(), |ui| square_button(ui, "›")).inner.on_hover_text(t("Next app")).clicked() {
+                                if let Some(s) = next {
+                                    self.page = Page::Details(s);
                                 }
-                                chip(ui, &a.def.platforms, p.weak);
-                                if let Some(i) = &a.installed {
-                                    let scope = match i.scope {
-                                        anycenter_catalog::Scope::User => t("for me"),
-                                        anycenter_catalog::Scope::Machine => t("for everyone"),
-                                    };
-                                    chip(ui, &tf("Installed {v} · {scope}", &[("v", &i.version), ("scope", &scope)]), SUCCESS);
-                                    chip(ui, &t(i.kind.label()), p.weak);
-                                }
-                                if let Some(v) = a.latest_version() {
-                                    chip(ui, &format!("{} {v}", t("Latest")), ACCENT);
-                                }
-                            });
-                            ui.add_space(8.0);
-                            if a.job.is_some() {
-                                self.job_ui(ui, &a);
-                            } else {
-                                ui.horizontal(|ui| {
-                                    self.primary_action(ui, &a, accent);
-                                    if a.installed.is_some() && a.status() == Status::UpdateAvailable && ui.button(t("Open")).clicked() {
-                                        self.send(Command::Launch { slug: a.def.slug.clone() });
-                                    }
-                                    ui.menu_button(format!("{} ▾", t("More")), |ui| self.app_menu(ui, &a));
-                                });
-                                if let Some(e) = &a.error {
-                                    ui.label(RichText::new(format!("⚠ {e}")).color(DANGER).small());
+                            }
+                            let prev = step(-1);
+                            if ui.add_enabled_ui(prev.is_some(), |ui| square_button(ui, "‹")).inner.on_hover_text(t("Previous app")).clicked() {
+                                if let Some(s) = prev {
+                                    self.page = Page::Details(s);
                                 }
                             }
                         });
                     });
+                    ui.add_space(10.0);
+                    ui.horizontal(|ui| {
+                        self.app_icon(ui, &a, 112.0, true);
+                        ui.add_space(12.0);
+                        ui.vertical(|ui| {
+                            ui.add_space(6.0);
+                            ui.label(RichText::new(&a.def.name).size(30.0).strong());
+                            ui.label(RichText::new(&a.def.tagline).size(15.0));
+                            ui.add_space(2.0);
+                            let version_line = match (&a.installed, &a.target) {
+                                (Some(i), Some(r)) => tf(
+                                    "Version {v} · {date}",
+                                    &[("v", &i.version), ("date", &pretty_date(&r.published_at))],
+                                ),
+                                (Some(i), None) => tf("Version {v}", &[("v", &i.version)]),
+                                (None, Some(r)) => tf(
+                                    "Version {v} · {date}",
+                                    &[("v", &r.version), ("date", &pretty_date(&r.published_at))],
+                                ),
+                                (None, None) => String::new(),
+                            };
+                            ui.label(RichText::new(version_line).weak());
+                        });
+                        ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                            ui.add_space(4.0);
+                            ui.menu_button(RichText::new("⋯").size(16.0), |ui| self.app_menu(ui, &a))
+                                .response
+                                .on_hover_text(t("More options"));
+                            if a.job.is_none() {
+                                self.wide_action(ui, &a, accent);
+                            }
+                        });
+                    });
+                    ui.add_space(14.0);
+                    ui.horizontal(|ui| {
+                        if let Some(home) = &a.def.homepage {
+                            if link_button(ui, &t("WEBSITE")).clicked() {
+                                let _ = webbrowser::open(home);
+                            }
+                        }
+                        if link_button(ui, "GITHUB").clicked() {
+                            let _ = webbrowser::open(&a.def.github_url());
+                        }
+                        if link_button(ui, &t("RELEASES")).clicked() {
+                            let _ = webbrowser::open(&a.def.releases_url());
+                        }
+                    });
+                    if a.job.is_some() {
+                        ui.add_space(10.0);
+                        self.job_ui(ui, &a);
+                    } else if let Some(e) = &a.error {
+                        ui.add_space(6.0);
+                        ui.label(RichText::new(format!("⚠ {e}")).color(DANGER).small());
+                    }
                 });
-            ui.add_space(14.0);
+            // Accent line along the top, like the card strip.
+            let r = band.response.rect;
+            ui.painter().rect_filled(egui::Rect::from_min_size(r.min, Vec2::new(r.width(), 2.0)), 0.0, accent);
+            ui.add_space(18.0);
 
+            // ── Body ──────────────────────────────────────────────────────────────
+            ui.spacing_mut().item_spacing.x = 28.0;
             ui.columns(2, |cols| {
-                // Left: about + features + notes.
                 let ui = &mut cols[0];
-                section(ui, &t("About"));
                 ui.label(&a.def.summary);
-                ui.add_space(10.0);
+                ui.add_space(14.0);
                 if !a.def.features.is_empty() {
-                    section(ui, &t("Features"));
-                    for f in &a.def.features {
-                        ui.horizontal_top(|ui| {
-                            ui.label(RichText::new("◆").color(accent));
-                            ui.vertical(|ui| {
-                                ui.label(RichText::new(&f.title).strong());
+                    ui.label(caps(&format!("01 / {}", t("FEATURES")), p.weak));
+                    ui.add_space(4.0);
+                    for (i, f) in a.def.features.iter().enumerate() {
+                        egui::Frame::new()
+                            .stroke(Stroke::new(1.0_f32, p.border))
+                            .inner_margin(Margin::symmetric(14, 12))
+                            .show(ui, |ui| {
+                                ui.set_width(ui.available_width());
+                                ui.horizontal(|ui| {
+                                    ui.label(RichText::new(format!("{:02}", i + 1)).monospace().small().color(accent));
+                                    ui.add_space(14.0);
+                                    ui.label(RichText::new(&f.title).strong());
+                                });
                                 ui.label(RichText::new(&f.body).weak());
                             });
-                        });
+                        ui.add_space(6.0);
                     }
-                    ui.add_space(10.0);
-                }
-                if let Some(rel) = &a.target {
-                    section(ui, &tf("What's new in {v}", &[("v", &rel.version)]));
-                    ui.label(RichText::new(date(&rel.published_at)).small().weak());
-                    egui::Frame::new()
-                        .fill(p.card)
-                        .corner_radius(10)
-                        .inner_margin(Margin::same(12))
-                        .show(ui, |ui| {
-                            ui.set_width(ui.available_width());
-                            markdown(ui, &rel.notes);
-                        });
-                    ui.horizontal(|ui| {
-                        ui.hyperlink_to(t("Full changelog"), a.def.releases_url());
-                        ui.hyperlink_to(t("Open on GitHub"), &rel.html_url);
-                    });
                 }
 
-                // Right: versions, track, options, links.
                 let ui = &mut cols[1];
                 self.details_side(ui, &a);
             });
         });
     }
 
-    fn details_side(&mut self, ui: &mut egui::Ui, a: &AppView) {
+    /// The big action button of the details view: Open, Install or Update.
+    fn wide_action(&mut self, ui: &mut egui::Ui, a: &AppView, accent: Color32) {
         let slug = a.def.slug.clone();
-        section(ui, &t("Updates for this app"));
+        let size = Vec2::new(220.0, 34.0);
+        let wide = |text: String, color: Color32| {
+            egui::Button::new(RichText::new(text).color(Color32::WHITE).strong())
+                .fill(color.gamma_multiply(0.9))
+                .corner_radius(4)
+                .min_size(size)
+        };
+        let weak = palette(theme::is_dark(ui.ctx())).weak;
+        match a.status() {
+            Status::UpdateAvailable => {
+                let v = a.latest_version().unwrap_or_default().to_string();
+                if ui.add(wide(tf("UPDATE TO {v}", &[("v", &v)]), SUCCESS)).clicked() {
+                    self.send(Command::Update { slug });
+                }
+            }
+            Status::Available => {
+                if ui.add(wide(t("INSTALL"), accent)).clicked() {
+                    self.send(Command::Install { slug, version: None, kind: None });
+                }
+            }
+            Status::UpToDate | Status::NewerThanPublished => {
+                let can_open = a.installed.as_ref().and_then(|i| i.exe.as_ref()).is_some();
+                if ui.add_enabled(can_open, wide(t("OPEN"), accent)).clicked() {
+                    self.send(Command::Launch { slug });
+                }
+            }
+            Status::Checking => {
+                ui.add(egui::Spinner::new());
+            }
+            _ => {
+                if ui.add(wide(t("VIEW ON GITHUB"), weak)).clicked() {
+                    let _ = webbrowser::open(&a.def.releases_url());
+                }
+            }
+        }
+    }
+
+    fn details_side(&mut self, ui: &mut egui::Ui, a: &AppView) {
+        let p = palette(theme::is_dark(ui.ctx()));
+        let slug = a.def.slug.clone();
+
+        // 02 / LATEST RELEASE
+        ui.label(caps(&format!("02 / {}", t("LATEST RELEASE")), p.weak));
+        ui.add_space(4.0);
+        let rel = a.target.clone();
+        let size = rel.as_ref().and_then(|r| {
+            anycenter_catalog::version::windows_candidates(r, anycenter_catalog::Arch::current(), &self.settings.preferred_kinds)
+                .first()
+                .map(|c| c.asset.size)
+        });
+        let cells = [
+            (t("VERSION"), rel.as_ref().map(|r| r.version.clone()).unwrap_or_else(|| "—".into())),
+            (t("RELEASED"), rel.as_ref().map(|r| pretty_date(&r.published_at)).unwrap_or_else(|| "—".into())),
+            (t("DOWNLOAD"), size.map(bytes).unwrap_or_else(|| "—".into())),
+            (t("PLATFORMS"), a.def.platforms.clone()),
+        ];
+        let gap = 12.0;
+        let w = (ui.available_width() - gap) / 2.0;
+        for pair in cells.chunks(2) {
+            ui.horizontal_top(|ui| {
+                ui.spacing_mut().item_spacing.x = gap;
+                for (k, v) in pair {
+                    ui.allocate_ui_with_layout(Vec2::new(w, 0.0), Layout::top_down(Align::Min), |ui| {
+                        egui::Frame::new()
+                            .stroke(Stroke::new(1.0_f32, p.border))
+                            .inner_margin(Margin::symmetric(14, 10))
+                            .show(ui, |ui| {
+                                ui.set_width(w - 28.0);
+                                ui.label(caps(k, p.weak));
+                                ui.label(v);
+                            });
+                    });
+                }
+            });
+            ui.add_space(4.0);
+        }
+        ui.add_space(8.0);
+        match &rel {
+            Some(r) if !r.notes.trim().is_empty() => markdown(ui, &r.notes),
+            Some(_) => {
+                ui.label(RichText::new(t("No notes were published with this release.")).weak());
+            }
+            None => {
+                ui.label(RichText::new(t("No release published yet for this system")).weak());
+            }
+        }
+        ui.add_space(16.0);
+
+        // 03 / UPDATES
+        ui.label(caps(&format!("03 / {}", t("UPDATES")), p.weak));
+        ui.add_space(4.0);
         let mut track = self.settings.track(&slug);
         let before = track;
         ui.horizontal_wrapped(|ui| {
@@ -1262,56 +1491,21 @@ impl LauncherApp {
             }
             ui.label(RichText::new(t("AnyCenter won't offer other versions of this app.")).small().weak());
         }
-        ui.add_space(10.0);
 
-        section(ui, &t("Versions"));
-        let installed_v = a.installed.as_ref().map(|i| i.version.clone());
-        egui::Frame::new().corner_radius(10).inner_margin(Margin::same(4)).show(ui, |ui| {
-            egui::Grid::new(("versions", &slug)).striped(true).num_columns(3).spacing([12.0, 6.0]).show(ui, |ui| {
-                for r in a.releases.iter().take(15) {
-                    ui.horizontal(|ui| {
-                        ui.label(RichText::new(&r.version).monospace());
-                        if r.prerelease {
-                            chip(ui, &t("pre-release"), WARNING);
-                        }
-                    });
-                    ui.label(RichText::new(date(&r.published_at)).small().weak());
-                    let is_installed = installed_v.as_deref().is_some_and(|v| anycenter_catalog::version::same(v, &r.version));
-                    ui.horizontal(|ui| {
-                        if is_installed {
-                            ui.label(RichText::new(format!("✔ {}", t("installed"))).color(SUCCESS).small());
-                        } else if a.job.is_none() {
-                            let kinds = anycenter_catalog::version::windows_candidates(r, anycenter_catalog::Arch::current(), &[]);
-                            for k in dedup_kinds(&kinds) {
-                                let label = match k {
-                                    PackageKind::PortableZip => t("Portable"),
-                                    _ => t("Install"),
-                                };
-                                if ui.small_button(label).on_hover_text(t(k.label())).clicked() {
-                                    self.send(Command::Install { slug: slug.clone(), version: Some(r.version.clone()), kind: Some(k) });
-                                }
-                            }
-                        }
-                        if ui.small_button("📄").on_hover_text(t("Release notes")).clicked() {
-                            self.dialog = Some(Dialog::Notes {
-                                title: format!("{} {}", a.def.name, r.version),
-                                body: r.notes.clone(),
-                                url: r.html_url.clone(),
-                            });
-                        }
-                    });
-                    ui.end_row();
-                }
-            });
-        });
-        if a.releases.is_empty() {
-            ui.label(RichText::new(t("No release published yet for this system")).weak());
-        }
-        ui.add_space(10.0);
-
+        // 04 / INSTALLATION
         if let Some(i) = &a.installed {
-            section(ui, &t("Installation"));
-            ui.label(RichText::new(i.location.display().to_string()).small().monospace());
+            ui.add_space(16.0);
+            ui.label(caps(&format!("04 / {}", t("INSTALLATION")), p.weak));
+            ui.add_space(4.0);
+            let scope = match i.scope {
+                anycenter_catalog::Scope::User => t("for me"),
+                anycenter_catalog::Scope::Machine => t("for everyone"),
+            };
+            ui.label(tf("Installed {v} · {scope}", &[("v", &i.version), ("scope", &scope)]));
+            ui.label(RichText::new(t(i.kind.label())).small().weak());
+            if ui.link(RichText::new(i.location.display().to_string()).small().monospace()).on_hover_text(t("Show in Explorer")).clicked() {
+                anycenter_native::process::reveal(&i.exe.clone().unwrap_or_else(|| i.location.clone()));
+            }
             let launches = self.settings.launches.get(&slug).copied().unwrap_or(0);
             if launches > 0 {
                 ui.label(RichText::new(tf("Opened {n} times from AnyCenter", &[("n", &launches.to_string())])).small().weak());
@@ -1323,24 +1517,7 @@ impl LauncherApp {
                         .color(WARNING),
                 );
             }
-            let flags = self.settings.launch_flags.get(&slug).cloned().unwrap_or_default();
-            ui.horizontal(|ui| {
-                ui.label(RichText::new(t("Launch options")).small());
-                ui.label(RichText::new(if flags.is_empty() { "—".into() } else { flags.clone() }).small().monospace());
-                if ui.small_button(t("Edit")).clicked() {
-                    self.dialog = Some(Dialog::LaunchOptions(slug.clone(), flags));
-                }
-            });
-            ui.add_space(10.0);
         }
-
-        section(ui, &t("Links"));
-        ui.horizontal_wrapped(|ui| {
-            ui.hyperlink_to(t("Website"), a.def.website());
-            ui.hyperlink_to("GitHub", a.def.github_url());
-            ui.hyperlink_to(t("Releases"), a.def.releases_url());
-            ui.hyperlink_to(t("Report a problem"), a.def.issues_url());
-        });
     }
 
     // -----------------------------------------------------------------------
@@ -1363,7 +1540,7 @@ impl LauncherApp {
                         .show(ui, |ui| {
                             ui.set_width(ui.available_width());
                             ui.horizontal(|ui| {
-                                self.app_icon(ui, a, 32.0);
+                                self.app_icon(ui, a, 32.0, true);
                                 ui.label(RichText::new(&a.def.name).strong());
                             });
                             self.job_ui(ui, a);
@@ -1431,21 +1608,7 @@ impl LauncherApp {
                 });
                 ui.horizontal(|ui| {
                     ui.label(t("Language"));
-                    let current = if self.settings.language == "auto" {
-                        t("Automatic")
-                    } else {
-                        i18n::LANGUAGES
-                            .iter()
-                            .find(|l| l.code == self.settings.language)
-                            .map(|l| l.label.to_string())
-                            .unwrap_or_else(|| self.settings.language.clone())
-                    };
-                    egui::ComboBox::from_id_salt("lang").selected_text(current).show_ui(ui, |ui| {
-                        ui.selectable_value(&mut self.settings.language, "auto".to_string(), t("Automatic"));
-                        for l in i18n::LANGUAGES {
-                            ui.selectable_value(&mut self.settings.language, l.code.to_string(), l.label);
-                        }
-                    });
+                    self.language_picker(ui, "settings-lang");
                 });
             });
 
@@ -1576,6 +1739,30 @@ impl LauncherApp {
                         ui.label(RichText::new(format!("AnyCenter {}", launcher_version())).size(16.0).strong());
                         ui.label(RichText::new(t("Installs, updates and launches the Any Suite.")).weak());
                         ui.horizontal(|ui| {
+                            if ui.button(t("What's new")).clicked() {
+                                self.dialog = Some(Dialog::WhatsNew);
+                            }
+                            match self.model.launcher.latest.clone().filter(|_| self.model.launcher.update_available()) {
+                                Some(l) => {
+                                    let label = tf("Update AnyCenter to {version}", &[("version", &l.version)]);
+                                    if ui.add(primary_button(&label, ACCENT_2)).clicked() {
+                                        self.dialog = Some(Dialog::LauncherUpdate(l));
+                                    }
+                                }
+                                None if self.model.checking => {
+                                    ui.add(egui::Spinner::new());
+                                }
+                                None => {
+                                    if ui.button(t("Check for AnyCenter updates")).clicked() {
+                                        self.send(Command::Refresh { force: true });
+                                    }
+                                }
+                            }
+                        });
+                        if self.model.launcher.latest.is_some() && !self.model.launcher.update_available() {
+                            ui.label(RichText::new(t("AnyCenter is up to date.")).small().weak());
+                        }
+                        ui.horizontal(|ui| {
                             ui.hyperlink_to("GitHub", format!("https://github.com/{LAUNCHER_REPO}"));
                             ui.hyperlink_to(t("Releases"), format!("https://github.com/{LAUNCHER_REPO}/releases"));
                             ui.hyperlink_to(t("Report a problem"), format!("https://github.com/{LAUNCHER_REPO}/issues"));
@@ -1616,34 +1803,6 @@ impl LauncherApp {
                     next = Some(Dialog::ConfirmUninstall(slug));
                 }
             }
-            Dialog::LaunchOptions(slug, mut flags) => {
-                let name = self.model.app(&slug).map(|a| a.def.name.clone()).unwrap_or_default();
-                modal(ctx, &tf("{name} launch options", &[("name", &name)]), &mut keep, |ui| {
-                    ui.label(t("Flags added each time the app is opened"));
-                    ui.add(egui::TextEdit::singleline(&mut flags).desired_width(380.0).font(egui::TextStyle::Monospace));
-                    ui.label(RichText::new(t("Separate flags with spaces. Quote a value that has spaces in it.")).small().weak());
-                    let valid = anycenter_native::process::shell_split(&flags).is_some();
-                    if !valid {
-                        ui.label(RichText::new(t("A quote isn't closed.")).color(DANGER).small());
-                    }
-                    ui.horizontal(|ui| {
-                        if ui.add_enabled(valid, primary_button(&t("Save"), ACCENT)).clicked() {
-                            if flags.trim().is_empty() {
-                                self.settings.launch_flags.remove(&slug);
-                            } else {
-                                self.settings.launch_flags.insert(slug.clone(), flags.trim().to_string());
-                            }
-                            self.dirty = true;
-                            return false;
-                        }
-                        !ui.button(t("Cancel")).clicked()
-                    })
-                    .inner
-                });
-                if keep {
-                    next = Some(Dialog::LaunchOptions(slug, flags));
-                }
-            }
             Dialog::Notes { title, body, url } => {
                 modal(ctx, &title, &mut keep, |ui| {
                     egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
@@ -1659,6 +1818,102 @@ impl LauncherApp {
                 });
                 if keep {
                     next = Some(Dialog::Notes { title, body, url });
+                }
+            }
+            Dialog::LauncherUpdate(latest) => {
+                let mut open_notes = false;
+                modal(ctx, &t("Update AnyCenter"), &mut keep, |ui| {
+                    ui.set_width(460.0);
+                    ui.horizontal(|ui| {
+                        ui.add(egui::Image::new(&self.logo).fit_to_exact_size(Vec2::splat(48.0)).corner_radius(10));
+                        ui.vertical(|ui| {
+                            ui.label(
+                                RichText::new(tf("AnyCenter {version} is available.", &[("version", &latest.version)]))
+                                    .strong()
+                                    .size(16.0),
+                            );
+                            ui.label(RichText::new(tf("You have {version}.", &[("version", &launcher_version())])).weak());
+                        });
+                    });
+                    ui.add_space(6.0);
+                    ui.label(RichText::new(t("You can also update later from the sidebar or from Settings.")).small().weak());
+                    ui.add_space(8.0);
+                    ui.horizontal(|ui| {
+                        match &self.update_mode {
+                            Mode::Unsupported(why) => {
+                                if ui.add(primary_button(&t("Download"), ACCENT_2)).on_hover_text(why).clicked() {
+                                    let _ = webbrowser::open(&latest.html_url);
+                                    return false;
+                                }
+                            }
+                            _ => {
+                                if ui.add(primary_button(&t("Update and restart"), ACCENT_2)).clicked() {
+                                    self.start_self_update(ui.ctx(), latest.clone());
+                                    return false;
+                                }
+                            }
+                        }
+                        if ui.button(t("What's new")).clicked() {
+                            open_notes = true;
+                            return false;
+                        }
+                        !ui.button(t("Not now")).clicked()
+                    })
+                    .inner
+                });
+                if open_notes {
+                    next = Some(Dialog::WhatsNew);
+                } else if keep {
+                    next = Some(Dialog::LauncherUpdate(latest));
+                }
+            }
+            Dialog::WhatsNew => {
+                let releases = self.model.launcher.releases.clone();
+                let current = launcher_version();
+                let latest = self.model.launcher.latest.clone().filter(|_| self.model.launcher.update_available());
+                let mut update: Option<anycenter_catalog::Release> = None;
+                modal(ctx, &tf("What's new in {name}", &[("name", LAUNCHER_NAME)]), &mut keep, |ui| {
+                    egui::ScrollArea::vertical().max_height(460.0).show(ui, |ui| {
+                        ui.set_width(540.0);
+                        if releases.is_empty() {
+                            ui.label(RichText::new(t("Release notes appear here after AnyCenter checks GitHub.")).weak());
+                        }
+                        for (i, r) in releases.iter().enumerate() {
+                            if i > 0 {
+                                ui.separator();
+                            }
+                            ui.horizontal(|ui| {
+                                ui.label(RichText::new(&r.version).size(17.0).strong());
+                                ui.label(RichText::new(pretty_date(&r.published_at)).weak());
+                                if anycenter_catalog::version::same(&r.version, &current) {
+                                    chip(ui, &t("installed"), SUCCESS);
+                                } else if anycenter_catalog::version::is_newer(&r.version, &current) {
+                                    chip(ui, &t("new"), ACCENT_2);
+                                }
+                                if r.prerelease {
+                                    chip(ui, &t("pre-release"), WARNING);
+                                }
+                            });
+                            markdown(ui, &r.notes);
+                        }
+                    });
+                    ui.add_space(6.0);
+                    ui.horizontal(|ui| {
+                        if let Some(l) = &latest {
+                            if ui.add(primary_button(&tf("Update to {v}", &[("v", &l.version)]), ACCENT_2)).clicked() {
+                                update = Some(l.clone());
+                                return false;
+                            }
+                        }
+                        ui.hyperlink_to(t("All releases"), format!("https://github.com/{LAUNCHER_REPO}/releases"));
+                        !ui.button(t("Close")).clicked()
+                    })
+                    .inner
+                });
+                if let Some(l) = update {
+                    next = Some(Dialog::LauncherUpdate(l));
+                } else if keep {
+                    next = Some(Dialog::WhatsNew);
                 }
             }
         }
@@ -1750,6 +2005,7 @@ impl eframe::App for LauncherApp {
         }
         if self.applied_language != self.settings.language {
             i18n::set_language(&self.settings.language);
+            theme::install_fonts(ctx, i18n::current());
             self.applied_language = self.settings.language.clone();
             self.last_title.clear();
         }
@@ -1823,29 +2079,6 @@ fn rename_slug(s: &mut Settings, old: &str, new: &str, dirty: &mut bool) {
         log::info!("rename: {old} is now {new}");
         *dirty = true;
     }
-}
-
-fn unreachable_release() -> anycenter_catalog::Release {
-    anycenter_catalog::Release {
-        tag: String::new(),
-        version: String::new(),
-        name: String::new(),
-        published_at: String::new(),
-        html_url: String::new(),
-        notes: String::new(),
-        prerelease: false,
-        assets: Vec::new(),
-    }
-}
-
-fn dedup_kinds(c: &[anycenter_catalog::Candidate]) -> Vec<PackageKind> {
-    let mut v: Vec<PackageKind> = Vec::new();
-    for x in c {
-        if !v.contains(&x.kind) {
-            v.push(x.kind);
-        }
-    }
-    v
 }
 
 fn primary_button(text: &str, color: Color32) -> egui::Button<'static> {
@@ -1922,6 +2155,65 @@ fn chip(ui: &mut egui::Ui, text: &str, color: Color32) {
         .show(ui, |ui| {
             ui.label(RichText::new(text).small().color(color));
         });
+}
+
+/// An app's accent colour, or a gray of the same lightness when `color` is false.
+fn app_accent(a: &AppView, color: bool) -> Color32 {
+    let (r, g, b) = a.def.accent_rgb();
+    if color {
+        Color32::from_rgb(r, g, b)
+    } else {
+        let l = (0.299 * r as f32 + 0.587 * g as f32 + 0.114 * b as f32) as u8;
+        Color32::from_rgb(l, l, l).gamma_multiply(0.8)
+    }
+}
+
+/// Small spaced capitals: "APP DETAILS", "01 / FEATURES".
+fn caps(text: &str, color: Color32) -> RichText {
+    let spaced: String = text.chars().flat_map(|c| [c, '\u{2009}']).collect();
+    RichText::new(spaced.trim_end()).size(11.0).strong().color(color)
+}
+
+fn square_button(ui: &mut egui::Ui, icon: &str) -> egui::Response {
+    ui.add(egui::Button::new(RichText::new(icon).size(15.0)).corner_radius(2).min_size(Vec2::splat(32.0)))
+}
+
+fn link_button(ui: &mut egui::Ui, text: &str) -> egui::Response {
+    let color = palette(theme::is_dark(ui.ctx())).text;
+    ui.add(egui::Button::new(caps(&format!("{text} ↗"), color)).corner_radius(2).min_size(Vec2::new(0.0, 32.0)))
+        .on_hover_cursor(egui::CursorIcon::PointingHand)
+}
+
+/// "INSTALLED  2" above a group of apps.
+fn section_label(ui: &mut egui::Ui, title: &str, n: usize) {
+    let p = palette(theme::is_dark(ui.ctx()));
+    ui.horizontal(|ui| {
+        ui.label(caps(title, p.weak));
+        ui.label(RichText::new(n.to_string()).size(11.0).color(p.weak));
+    });
+    ui.add_space(2.0);
+}
+
+/// "Nov 11, 2026" from an RFC 3339 date, in the UI language's order and month names.
+fn pretty_date(rfc3339: &str) -> String {
+    let parts: Vec<u32> = rfc3339.get(..10).unwrap_or("").split('-').filter_map(|x| x.parse().ok()).collect();
+    let [y, m, d] = parts[..] else { return date(rfc3339) };
+    let month = match m {
+        1 => t("Jan"),
+        2 => t("Feb"),
+        3 => t("Mar"),
+        4 => t("Apr"),
+        5 => t("May"),
+        6 => t("Jun"),
+        7 => t("Jul"),
+        8 => t("Aug"),
+        9 => t("Sep"),
+        10 => t("Oct"),
+        11 => t("Nov"),
+        12 => t("Dec"),
+        _ => return date(rfc3339),
+    };
+    tf("{month} {day}, {year}", &[("month", &month), ("day", &d.to_string()), ("year", &y.to_string())])
 }
 
 fn section(ui: &mut egui::Ui, title: &str) {
@@ -2135,5 +2427,13 @@ mod tests {
     fn sizes() {
         assert_eq!(bytes(22_223_922), "21.2 MB");
         assert_eq!(duration(75), "1 min 15 s");
+    }
+
+    #[test]
+    fn dates() {
+        // Other tests switch the global UI language, so check only the parts every language keeps.
+        let d = pretty_date("2026-11-03T10:00:00Z");
+        assert!(d.contains('3') && d.contains("2026"), "{d}");
+        assert_eq!(pretty_date("garbage"), "garbage");
     }
 }

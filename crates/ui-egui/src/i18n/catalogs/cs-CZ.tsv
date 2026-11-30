@@ -1,0 +1,225 @@
+# Čeština. Formát: anglický text<TAB>překlad. Zachovejte {zástupné symboly}.
+AnyCenter was updated to {version}	AnyCenter byl aktualizován na verzi {version}
+The last self-update didn't install: {e}	Poslední aktualizaci AnyCenter se nepodařilo nainstalovat: {e}
+1 update available	K dispozici je 1 aktualizace
+{n} updates available	Dostupné aktualizace: {n}
+Search apps  (Ctrl+F)	Hledat aplikace  (Ctrl+F)
+Settings	Nastavení
+Show as a list	Zobrazit jako seznam
+Show as cards	Zobrazit jako karty
+Checking…	Probíhá kontrola…
+Refresh	Obnovit
+Check for updates (F5)	Vyhledat aktualizace (F5)
+Update 1 app	Aktualizovat 1 aplikaci
+Update {n} apps	Aktualizovat aplikace ({n})
+Automatic (Windows language)	Automaticky (jazyk Windows)
+Language	Jazyk
+LIBRARY	KNIHOVNA
+All apps	Všechny aplikace
+Installed	Nainstalované
+Updates	Aktualizace
+Not installed	Nenainstalované
+Hidden	Skryté
+ANYCENTER	ANYCENTER
+Activity	Aktivita
+What's new	Novinky
+Update AnyCenter to {version}	Aktualizovat AnyCenter na {version}
+A new version of AnyCenter is available	Je k dispozici nová verze AnyCenter
+GitHub limit hit; back in {min} min	Dosažen limit GitHubu; znovu za {min} min
+Offline	Offline
+Checked {ago}	Zkontrolováno {ago}
+Not checked yet	Zatím nezkontrolováno
+AnyCenter is restarting to finish its update	AnyCenter se restartuje, aby dokončil aktualizaci
+Cancel	Storno
+AnyCenter couldn't update: {e}	AnyCenter se nepodařilo aktualizovat: {e}
+Dismiss	Zavřít
+Learn more	Další informace
+Couldn't check for updates. Showing saved information.	Aktualizace se nepodařilo zkontrolovat. Zobrazují se uložené informace.
+Try again	Zkusit znovu
+Downloading…	Stahování…
+Verifying…	Ověřování…
+Reverse order	Obrátit pořadí
+Sort by	Seřadit podle
+No apps match your search.	Hledání neodpovídají žádné aplikace.
+Everything is up to date.	Vše je aktuální.
+Nothing here yet.	Zatím tu nic není.
+INSTALLED	NAINSTALOVANÉ
+NOT INSTALLED	NENAINSTALOVANÉ
+Latest {v} · {date}	Nejnovější {v} · {date}
+No release published yet for this system	Pro tento systém zatím nebyla vydána žádná verze
+More options	Další možnosti
+Not installed · latest {v}	Nenainstalováno · nejnovější {v}
+Update available: {from} → {to}	K dispozici aktualizace: {from} → {to}
+Installed {v} · newer than the latest release	Nainstalováno {v} · novější než poslední vydání
+Installed {v} · up to date	Nainstalováno {v} · aktuální
+running	spuštěno
+Saved information; GitHub couldn't be reached	Uložené informace; GitHub není dostupný
+Update to {v}	Aktualizovat na {v}
+Install	Nainstalovat
+Open	Otevřít
+View on GitHub	Zobrazit na GitHubu
+Installing	Instalace
+Updating	Aktualizace
+Reinstalling	Přeinstalace
+Removing	Odebírání
+Queued…	Ve frontě…
+Downloading {done} of {total}	Stahování {done} z {total}
+Downloading {done}	Stahování {done}
+{t} left	Zbývá {t}
+{name} is open. Close it to continue.	Aplikace {name} je otevřená. Zavřete ji, abyste mohli pokračovat.
+Waiting for other installs…	Čekání na jiné instalace…
+Removing…	Odebírání…
+Download paused	Stahování pozastaveno
+Pause	Pozastavit
+Resume	Pokračovat
+Close {name} and continue	Zavřít {name} a pokračovat
+Choose version	Vybrat verzi
+pre-release	předběžná verze
+Release notes	Poznámky k verzi
+Show in Explorer	Zobrazit v Průzkumníkovi
+Add desktop shortcut	Přidat zástupce na plochu
+Added a {name} shortcut to the desktop	Zástupce aplikace {name} byl přidán na plochu
+Couldn't add the shortcut: {e}	Zástupce se nepodařilo přidat: {e}
+Reinstall	Přeinstalovat
+Uninstall…	Odinstalovat…
+Website	Web
+GitHub repository	Repozitář GitHub
+All releases	Všechna vydání
+App	Aplikace
+Installed version	Nainstalovaná verze
+Latest	Nejnovější
+Released	Vydáno
+Status	Stav
+APP DETAILS	PODROBNOSTI O APLIKACI
+Close (Esc)	Zavřít (Esc)
+Next app	Další aplikace
+Previous app	Předchozí aplikace
+Version {v}	Verze {v}
+WEBSITE	WEB
+RELEASES	VYDÁNÍ
+FEATURES	FUNKCE
+UPDATE TO {v}	AKTUALIZOVAT NA {v}
+INSTALL	NAINSTALOVAT
+OPEN	OTEVŘÍT
+VIEW ON GITHUB	ZOBRAZIT NA GITHUBU
+LATEST RELEASE	NEJNOVĚJŠÍ VYDÁNÍ
+VERSION	VERZE
+RELEASED	VYDÁNO
+DOWNLOAD	STAŽENÍ
+PLATFORMS	PLATFORMY
+No notes were published with this release.	K tomuto vydání nebyly zveřejněny žádné poznámky.
+UPDATES	AKTUALIZACE
+Stable	Stabilní
+Preview	Předběžné
+Include pre-releases for this app	Zahrnout předběžné verze této aplikace
+Stay on a version	Zůstat u verze
+AnyCenter won't offer other versions of this app.	AnyCenter nebude nabízet jiné verze této aplikace.
+INSTALLATION	INSTALACE
+for me	pro mě
+for everyone	pro všechny
+Installed {v} · {scope}	Nainstalováno {v} · {scope}
+Opened {n} times from AnyCenter	Počet spuštění z AnyCenter: {n}
+This app is installed both for your account and for everyone.	Tato aplikace je nainstalovaná pro váš účet i pro všechny uživatele.
+In progress	Probíhá
+History	Historie
+Nothing has happened yet in this session.	V této relaci se zatím nic nestalo.
+Open log file	Otevřít soubor protokolu
+Open downloads folder	Otevřít složku stažených souborů
+Appearance	Vzhled
+Theme	Motiv
+System	Systémový
+Dark	Tmavý
+Light	Světlý
+Check for updates	Kontrolovat aktualizace
+Check now	Zkontrolovat nyní
+Install updates automatically	Instalovat aktualizace automaticky
+Notify me when an update is available	Upozornit mě na dostupnou aktualizaci
+Include pre-releases (betas) for all apps	Zahrnout předběžné verze (beta) u všech aplikací
+AnyCenter updates	Aktualizace AnyCenter
+AnyCenter updates itself with its installer.	AnyCenter se aktualizuje pomocí svého instalačního programu.
+AnyCenter updates itself in place (portable copy).	AnyCenter se aktualizuje přímo na místě (přenosná kopie).
+Installing apps	Instalace aplikací
+Preferred format	Upřednostňovaný formát
+Portable (.zip)	Přenosná verze (.zip)
+Installer (recommended)	Instalační program (doporučeno)
+Updates always use the format an app was installed with.	Aktualizace vždy používají formát, ve kterém byla aplikace nainstalována.
+Install new apps for everyone on this PC (asks for permission)	Instalovat nové aplikace pro všechny uživatele tohoto počítače (vyžádá oprávnění)
+Portable apps folder	Složka přenosných aplikací
+Browse…	Procházet…
+Default install folder	Výchozí instalační složka
+Use default	Použít výchozí
+Delete installers after installing	Po instalaci odstranit instalační soubory
+Clear downloaded files	Vymazat stažené soubory
+Removed {size} of downloads	Odebráno {size} stažených souborů
+Startup and tray	Spuštění a oznamovací oblast
+Start AnyCenter when I log in	Spustit AnyCenter po přihlášení
+Couldn't change the login item: {e}	Položku spouštění po přihlášení se nepodařilo změnit: {e}
+Keep running in the notification area when the window is closed	Po zavření okna nechat běžet v oznamovací oblasti
+Catalog	Katalog
+Get new apps and announcements from the AnyCenter repository	Získávat nové aplikace a oznámení z repozitáře AnyCenter
+Hide community apps	Skrýt komunitní aplikace
+Show all hidden apps	Zobrazit všechny skryté aplikace
+Advanced	Upřesnit
+Portable mode: settings and downloads are kept next to AnyCenter.	Přenosný režim: nastavení a stažené soubory jsou uloženy vedle AnyCenter.
+Open data folder	Otevřít datovou složku
+Set ANYCENTER_GITHUB_TOKEN to raise GitHub's request limit.	Nastavte ANYCENTER_GITHUB_TOKEN pro zvýšení limitu požadavků na GitHub.
+About	O aplikaci
+Installs, updates and launches the Any Suite.	Instaluje, aktualizuje a spouští Any Suite.
+Check for AnyCenter updates	Vyhledat aktualizace AnyCenter
+AnyCenter is up to date.	AnyCenter je aktuální.
+Releases	Vydání
+Report a problem	Nahlásit problém
+Uninstall {name}?	Odinstalovat {name}?
+The app will be removed from this PC. Your documents are not touched.	Aplikace bude z tohoto počítače odebrána. Vašich dokumentů se to nedotkne.
+Uninstall	Odinstalovat
+Open on GitHub	Otevřít na GitHubu
+Close	Zavřít
+Update AnyCenter	Aktualizovat AnyCenter
+AnyCenter {version} is available.	Je k dispozici AnyCenter {version}.
+You have {version}.	Máte verzi {version}.
+You can also update later from the sidebar or from Settings.	Aktualizovat můžete i později z postranního panelu nebo z Nastavení.
+Download	Stáhnout
+Update and restart	Aktualizovat a restartovat
+Not now	Teď ne
+What's new in {name}	Novinky v {name}
+Release notes appear here after AnyCenter checks GitHub.	Poznámky k verzi se zde zobrazí, jakmile AnyCenter zkontroluje GitHub.
+installed	nainstalováno
+new	nové
+AnyCenter is still running	AnyCenter stále běží
+It keeps your apps up to date from the notification area. Right-click its icon to quit.	Udržuje vaše aplikace aktuální z oznamovací oblasti. Ukončíte ho kliknutím pravým tlačítkem na jeho ikonu.
+Jan	led
+Feb	úno
+Mar	bře
+Apr	dub
+May	kvě
+Jun	čvn
+Jul	čvc
+Aug	srp
+Sep	zář
+Oct	říj
+Nov	lis
+Dec	pro
+{month} {day}, {year}	{day}. {month} {year}
+This release has no notes.	Toto vydání nemá žádné poznámky.
+just now	právě teď
+{n} min ago	před {n} min
+{n} h ago	před {n} h
+{n} d ago	před {n} d
+Suite order	Pořadí sady
+Name	Název
+Recently released	Nedávno vydané
+Most used	Nejpoužívanější
+Every hour	Každou hodinu
+Every 4 hours	Každé 4 hodiny
+Once a day	Jednou denně
+Only when I ask	Jen na vyžádání
+Not available here	Zde není k dispozici
+Available	K dispozici
+Up to date	Aktuální
+Update available	K dispozici aktualizace
+Working…	Pracuji…
+Installer (.exe)	Instalační program (.exe)
+Installer (.msi)	Instalační program (.msi)
+Design	Design
+Productivity	Produktivita
+GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	Byl dosažen hodinový limit GitHubu; úplné údaje budou znovu za {min} min. Mezitím se zobrazují uložené informace.

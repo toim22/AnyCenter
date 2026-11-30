@@ -8,9 +8,12 @@ Settings	Configuración
 Show as a list	Mostrar como lista
 Show as cards	Mostrar como tarjetas
 Checking…	Comprobando…
+Refresh	Actualizar lista
 Check for updates (F5)	Buscar actualizaciones (F5)
 Update 1 app	Actualizar 1 app
 Update {n} apps	Actualizar {n} apps
+Automatic (Windows language)	Automático (idioma de Windows)
+Language	Idioma
 LIBRARY	BIBLIOTECA
 All apps	Todas las apps
 Installed	Instaladas
@@ -19,20 +22,18 @@ Not installed	No instaladas
 Hidden	Ocultas
 ANYCENTER	ANYCENTER
 Activity	Actividad
+What's new	Novedades
+Update AnyCenter to {version}	Actualizar AnyCenter a {version}
+A new version of AnyCenter is available	Hay una nueva versión de AnyCenter disponible
 GitHub limit hit; back in {min} min	Límite de GitHub alcanzado; vuelve en {min} min
 Offline	Sin conexión
 Checked {ago}	Comprobado {ago}
 Not checked yet	Aún sin comprobar
 AnyCenter is restarting to finish its update	AnyCenter se está reiniciando para terminar la actualización
 Cancel	Cancelar
-AnyCenter {version} is available.	AnyCenter {version} está disponible.
-Later	Más tarde
-What's new	Novedades
-Download	Descargar
-Update and restart	Actualizar y reiniciar
+AnyCenter couldn't update: {e}	AnyCenter no se pudo actualizar: {e}
 Dismiss	Descartar
 Learn more	Más información
-GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	Se alcanzó el límite por hora de GitHub; los detalles completos vuelven en {min} min. Mientras tanto se muestra la información guardada.
 Couldn't check for updates. Showing saved information.	No se pudieron buscar actualizaciones. Se muestra la información guardada.
 Try again	Reintentar
 Downloading…	Descargando…
@@ -42,8 +43,11 @@ Sort by	Ordenar por
 No apps match your search.	Ninguna app coincide con la búsqueda.
 Everything is up to date.	Todo está actualizado.
 Nothing here yet.	Aún no hay nada aquí.
-Details	Detalles
+INSTALLED	INSTALADAS
+NOT INSTALLED	NO INSTALADAS
+Latest {v} · {date}	Última {v} · {date}
 No release published yet for this system	Aún no hay versión publicada para este sistema
+More options	Más opciones
 Not installed · latest {v}	No instalada · última {v}
 Update available: {from} → {to}	Actualización disponible: {from} → {to}
 Installed {v} · newer than the latest release	{v} instalada · más nueva que la última versión
@@ -69,46 +73,53 @@ Download paused	Descarga en pausa
 Pause	Pausar
 Resume	Reanudar
 Close {name} and continue	Cerrar {name} y continuar
+Choose version	Elegir versión
+pre-release	preliminar
 Release notes	Notas de la versión
-Launch options…	Opciones de inicio…
 Show in Explorer	Mostrar en el Explorador
+Add desktop shortcut	Crear acceso directo en el escritorio
+Added a {name} shortcut to the desktop	Se creó un acceso directo a {name} en el escritorio
+Couldn't add the shortcut: {e}	No se pudo crear el acceso directo: {e}
 Reinstall	Reinstalar
 Uninstall…	Desinstalar…
-Unpin	Desanclar
-Pin to top	Anclar arriba
-Show in library	Mostrar en la biblioteca
-Hide from library	Ocultar de la biblioteca
-Open on GitHub	Abrir en GitHub
-Report a problem	Informar un problema
+Website	Sitio web
+GitHub repository	Repositorio de GitHub
+All releases	Todas las versiones
 App	App
+Installed version	Versión instalada
 Latest	Última
 Released	Publicada
 Status	Estado
-Library	Biblioteca
-for me	para mí
-for everyone	para todos
-More	Más
-About	Acerca de
-Features	Funciones
-What's new in {v}	Novedades de {v}
-Full changelog	Historial completo
-Updates for this app	Actualizaciones de esta app
+APP DETAILS	DETALLES DE LA APP
+Close (Esc)	Cerrar (Esc)
+Next app	App siguiente
+Previous app	App anterior
+Version {v}	Versión {v}
+WEBSITE	SITIO WEB
+RELEASES	VERSIONES
+FEATURES	FUNCIONES
+UPDATE TO {v}	ACTUALIZAR A {v}
+INSTALL	INSTALAR
+OPEN	ABRIR
+VIEW ON GITHUB	VER EN GITHUB
+LATEST RELEASE	ÚLTIMA VERSIÓN
+VERSION	VERSIÓN
+RELEASED	PUBLICADA
+DOWNLOAD	DESCARGA
+PLATFORMS	PLATAFORMAS
+No notes were published with this release.	No se publicaron notas con esta versión.
+UPDATES	ACTUALIZACIONES
 Stable	Estable
 Preview	Vista previa
 Include pre-releases for this app	Incluir versiones preliminares de esta app
 Stay on a version	Quedarse en una versión
 AnyCenter won't offer other versions of this app.	AnyCenter no ofrecerá otras versiones de esta app.
-Versions	Versiones
-pre-release	preliminar
-Portable	Portátil
-Installation	Instalación
+INSTALLATION	INSTALACIÓN
+for me	para mí
+for everyone	para todos
+Installed {v} · {scope}	{v} instalada · {scope}
 Opened {n} times from AnyCenter	Abierta {n} veces desde AnyCenter
 This app is installed both for your account and for everyone.	Esta app está instalada para su cuenta y para todos.
-Launch options	Opciones de inicio
-Edit	Editar
-Links	Enlaces
-Website	Sitio web
-Releases	Versiones en GitHub
 In progress	En curso
 History	Historial
 Nothing has happened yet in this session.	Aún no ha pasado nada en esta sesión.
@@ -119,8 +130,6 @@ Theme	Tema
 System	Sistema
 Dark	Oscuro
 Light	Claro
-Language	Idioma
-Automatic	Automático
 Check for updates	Buscar actualizaciones
 Check now	Comprobar ahora
 Install updates automatically	Instalar actualizaciones automáticamente
@@ -154,18 +163,43 @@ Advanced	Avanzado
 Portable mode: settings and downloads are kept next to AnyCenter.	Modo portátil: la configuración y las descargas se guardan junto a AnyCenter.
 Open data folder	Abrir carpeta de datos
 Set ANYCENTER_GITHUB_TOKEN to raise GitHub's request limit.	Defina ANYCENTER_GITHUB_TOKEN para aumentar el límite de solicitudes de GitHub.
+About	Acerca de
 Installs, updates and launches the Any Suite.	Instala, actualiza y abre las apps de Any Suite.
+Check for AnyCenter updates	Buscar actualizaciones de AnyCenter
+AnyCenter is up to date.	AnyCenter está actualizado.
+Releases	Versiones en GitHub
+Report a problem	Informar un problema
 Uninstall {name}?	¿Desinstalar {name}?
 The app will be removed from this PC. Your documents are not touched.	La app se quitará de este PC. Sus documentos no se tocan.
 Uninstall	Desinstalar
-{name} launch options	Opciones de inicio de {name}
-Flags added each time the app is opened	Parámetros que se añaden cada vez que se abre la app
-Separate flags with spaces. Quote a value that has spaces in it.	Separe los parámetros con espacios. Use comillas en valores con espacios.
-A quote isn't closed.	Hay unas comillas sin cerrar.
-Save	Guardar
+Open on GitHub	Abrir en GitHub
 Close	Cerrar
+Update AnyCenter	Actualizar AnyCenter
+AnyCenter {version} is available.	AnyCenter {version} está disponible.
+You have {version}.	Tiene la {version}.
+You can also update later from the sidebar or from Settings.	También puede actualizar más tarde desde la barra lateral o desde Configuración.
+Download	Descargar
+Update and restart	Actualizar y reiniciar
+Not now	Ahora no
+What's new in {name}	Novedades de {name}
+Release notes appear here after AnyCenter checks GitHub.	Las notas de la versión aparecerán aquí cuando AnyCenter consulte GitHub.
+installed	instalada
+new	nueva
 AnyCenter is still running	AnyCenter sigue en ejecución
 It keeps your apps up to date from the notification area. Right-click its icon to quit.	Mantiene sus apps actualizadas desde el área de notificación. Haga clic derecho en su icono para salir.
+Jan	ene
+Feb	feb
+Mar	mar
+Apr	abr
+May	may
+Jun	jun
+Jul	jul
+Aug	ago
+Sep	sept
+Oct	oct
+Nov	nov
+Dec	dic
+{month} {day}, {year}	{day} {month} {year}
 This release has no notes.	Esta versión no tiene notas.
 just now	ahora mismo
 {n} min ago	hace {n} min
@@ -184,10 +218,8 @@ Available	Disponible
 Up to date	Actualizada
 Update available	Actualización disponible
 Working…	Trabajando…
-Installed {v} · {scope}	{v} instalada · {scope}
-installed	instalada
-Installed version	Versión instalada
-Design	Diseño
-Productivity	Productividad
 Installer (.exe)	Instalador (.exe)
 Installer (.msi)	Instalador (.msi)
+Design	Diseño
+Productivity	Productividad
+GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	Se alcanzó el límite por hora de GitHub; los detalles completos vuelven en {min} min. Mientras tanto se muestra la información guardada.

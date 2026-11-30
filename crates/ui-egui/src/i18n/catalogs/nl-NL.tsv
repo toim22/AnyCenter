@@ -1,0 +1,225 @@
+# Nederlands. Indeling: Engelse tekst<TAB>vertaling. Behoud de {plaatsaanduidingen}.
+AnyCenter was updated to {version}	AnyCenter is bijgewerkt naar {version}
+The last self-update didn't install: {e}	De laatste update van AnyCenter is niet geïnstalleerd: {e}
+1 update available	1 update beschikbaar
+{n} updates available	{n} updates beschikbaar
+Search apps  (Ctrl+F)	Apps zoeken  (Ctrl+F)
+Settings	Instellingen
+Show as a list	Weergeven als lijst
+Show as cards	Weergeven als kaarten
+Checking…	Controleren…
+Refresh	Vernieuwen
+Check for updates (F5)	Controleren op updates (F5)
+Update 1 app	1 app bijwerken
+Update {n} apps	{n} apps bijwerken
+Automatic (Windows language)	Automatisch (taal van Windows)
+Language	Taal
+LIBRARY	BIBLIOTHEEK
+All apps	Alle apps
+Installed	Geïnstalleerd
+Updates	Updates
+Not installed	Niet geïnstalleerd
+Hidden	Verborgen
+ANYCENTER	ANYCENTER
+Activity	Activiteit
+What's new	Wat is er nieuw
+Update AnyCenter to {version}	AnyCenter bijwerken naar {version}
+A new version of AnyCenter is available	Er is een nieuwe versie van AnyCenter beschikbaar
+GitHub limit hit; back in {min} min	GitHub-limiet bereikt; weer beschikbaar over {min} min
+Offline	Offline
+Checked {ago}	Gecontroleerd: {ago}
+Not checked yet	Nog niet gecontroleerd
+AnyCenter is restarting to finish its update	AnyCenter wordt opnieuw gestart om de update te voltooien
+Cancel	Annuleren
+AnyCenter couldn't update: {e}	AnyCenter kon niet worden bijgewerkt: {e}
+Dismiss	Sluiten
+Learn more	Meer informatie
+Couldn't check for updates. Showing saved information.	Kan niet controleren op updates. Opgeslagen gegevens worden weergegeven.
+Try again	Opnieuw proberen
+Downloading…	Downloaden…
+Verifying…	Verifiëren…
+Reverse order	Volgorde omkeren
+Sort by	Sorteren op
+No apps match your search.	Geen apps gevonden die overeenkomen met uw zoekopdracht.
+Everything is up to date.	Alles is up-to-date.
+Nothing here yet.	Hier is nog niets.
+INSTALLED	GEÏNSTALLEERD
+NOT INSTALLED	NIET GEÏNSTALLEERD
+Latest {v} · {date}	Nieuwste {v} · {date}
+No release published yet for this system	Nog geen release gepubliceerd voor dit systeem
+More options	Meer opties
+Not installed · latest {v}	Niet geïnstalleerd · nieuwste {v}
+Update available: {from} → {to}	Update beschikbaar: {from} → {to}
+Installed {v} · newer than the latest release	Geïnstalleerd {v} · nieuwer dan de nieuwste release
+Installed {v} · up to date	Geïnstalleerd {v} · up-to-date
+running	actief
+Saved information; GitHub couldn't be reached	Opgeslagen gegevens; GitHub is niet bereikbaar
+Update to {v}	Bijwerken naar {v}
+Install	Installeren
+Open	Openen
+View on GitHub	Bekijken op GitHub
+Installing	Installeren
+Updating	Bijwerken
+Reinstalling	Opnieuw installeren
+Removing	Verwijderen
+Queued…	In de wachtrij…
+Downloading {done} of {total}	Downloaden: {done} van {total}
+Downloading {done}	Downloaden: {done}
+{t} left	Nog {t}
+{name} is open. Close it to continue.	{name} is geopend. Sluit het om door te gaan.
+Waiting for other installs…	Wachten op andere installaties…
+Removing…	Verwijderen…
+Download paused	Download onderbroken
+Pause	Onderbreken
+Resume	Hervatten
+Close {name} and continue	{name} sluiten en doorgaan
+Choose version	Versie kiezen
+pre-release	pre-release
+Release notes	Releaseopmerkingen
+Show in Explorer	Weergeven in Verkenner
+Add desktop shortcut	Snelkoppeling op bureaublad maken
+Added a {name} shortcut to the desktop	Snelkoppeling naar {name} op het bureaublad gemaakt
+Couldn't add the shortcut: {e}	Kan de snelkoppeling niet maken: {e}
+Reinstall	Opnieuw installeren
+Uninstall…	Verwijderen…
+Website	Website
+GitHub repository	GitHub-repository
+All releases	Alle releases
+App	App
+Installed version	Geïnstalleerde versie
+Latest	Nieuwste
+Released	Uitgebracht
+Status	Status
+APP DETAILS	APPDETAILS
+Close (Esc)	Sluiten (Esc)
+Next app	Volgende app
+Previous app	Vorige app
+Version {v}	Versie {v}
+WEBSITE	WEBSITE
+RELEASES	RELEASES
+FEATURES	FUNCTIES
+UPDATE TO {v}	BIJWERKEN NAAR {v}
+INSTALL	INSTALLEREN
+OPEN	OPENEN
+VIEW ON GITHUB	BEKIJKEN OP GITHUB
+LATEST RELEASE	NIEUWSTE RELEASE
+VERSION	VERSIE
+RELEASED	UITGEBRACHT
+DOWNLOAD	DOWNLOAD
+PLATFORMS	PLATFORMS
+No notes were published with this release.	Bij deze release zijn geen opmerkingen gepubliceerd.
+UPDATES	UPDATES
+Stable	Stabiel
+Preview	Preview
+Include pre-releases for this app	Pre-releases voor deze app opnemen
+Stay on a version	Bij een versie blijven
+AnyCenter won't offer other versions of this app.	AnyCenter biedt geen andere versies van deze app aan.
+INSTALLATION	INSTALLATIE
+for me	voor mij
+for everyone	voor iedereen
+Installed {v} · {scope}	Geïnstalleerd {v} · {scope}
+Opened {n} times from AnyCenter	{n} keer geopend vanuit AnyCenter
+This app is installed both for your account and for everyone.	Deze app is zowel voor uw account als voor iedereen geïnstalleerd.
+In progress	Bezig
+History	Geschiedenis
+Nothing has happened yet in this session.	Er is in deze sessie nog niets gebeurd.
+Open log file	Logbestand openen
+Open downloads folder	Downloadmap openen
+Appearance	Weergave
+Theme	Thema
+System	Systeem
+Dark	Donker
+Light	Licht
+Check for updates	Controleren op updates
+Check now	Nu controleren
+Install updates automatically	Updates automatisch installeren
+Notify me when an update is available	Melden wanneer er een update beschikbaar is
+Include pre-releases (betas) for all apps	Pre-releases (bèta's) voor alle apps opnemen
+AnyCenter updates	AnyCenter-updates
+AnyCenter updates itself with its installer.	AnyCenter werkt zichzelf bij met het installatieprogramma.
+AnyCenter updates itself in place (portable copy).	AnyCenter werkt zichzelf ter plaatse bij (draagbare versie).
+Installing apps	Apps installeren
+Preferred format	Voorkeursindeling
+Portable (.zip)	Draagbaar (.zip)
+Installer (recommended)	Installatieprogramma (aanbevolen)
+Updates always use the format an app was installed with.	Updates gebruiken altijd de indeling waarmee een app is geïnstalleerd.
+Install new apps for everyone on this PC (asks for permission)	Nieuwe apps voor iedereen op deze pc installeren (vraagt om toestemming)
+Portable apps folder	Map voor draagbare apps
+Browse…	Bladeren…
+Default install folder	Standaardinstallatiemap
+Use default	Standaard gebruiken
+Delete installers after installing	Installatieprogramma's na installatie verwijderen
+Clear downloaded files	Gedownloade bestanden wissen
+Removed {size} of downloads	{size} aan downloads verwijderd
+Startup and tray	Opstarten en systeemvak
+Start AnyCenter when I log in	AnyCenter starten wanneer ik me aanmeld
+Couldn't change the login item: {e}	Kan het opstartitem niet wijzigen: {e}
+Keep running in the notification area when the window is closed	Actief blijven in het systeemvak wanneer het venster wordt gesloten
+Catalog	Catalogus
+Get new apps and announcements from the AnyCenter repository	Nieuwe apps en aankondigingen ophalen uit de AnyCenter-repository
+Hide community apps	Community-apps verbergen
+Show all hidden apps	Alle verborgen apps weergeven
+Advanced	Geavanceerd
+Portable mode: settings and downloads are kept next to AnyCenter.	Draagbare modus: instellingen en downloads worden naast AnyCenter bewaard.
+Open data folder	Gegevensmap openen
+Set ANYCENTER_GITHUB_TOKEN to raise GitHub's request limit.	Stel ANYCENTER_GITHUB_TOKEN in om de aanvraaglimiet van GitHub te verhogen.
+About	Info
+Installs, updates and launches the Any Suite.	Installeert, werkt bij en start de Any Suite.
+Check for AnyCenter updates	Controleren op updates van AnyCenter
+AnyCenter is up to date.	AnyCenter is up-to-date.
+Releases	Releases
+Report a problem	Een probleem melden
+Uninstall {name}?	{name} verwijderen?
+The app will be removed from this PC. Your documents are not touched.	De app wordt van deze pc verwijderd. Uw documenten blijven ongewijzigd.
+Uninstall	Verwijderen
+Open on GitHub	Openen op GitHub
+Close	Sluiten
+Update AnyCenter	AnyCenter bijwerken
+AnyCenter {version} is available.	AnyCenter {version} is beschikbaar.
+You have {version}.	U hebt {version}.
+You can also update later from the sidebar or from Settings.	U kunt ook later bijwerken via de zijbalk of via Instellingen.
+Download	Downloaden
+Update and restart	Bijwerken en opnieuw starten
+Not now	Niet nu
+What's new in {name}	Wat is er nieuw in {name}
+Release notes appear here after AnyCenter checks GitHub.	Releaseopmerkingen verschijnen hier nadat AnyCenter GitHub heeft gecontroleerd.
+installed	geïnstalleerd
+new	nieuw
+AnyCenter is still running	AnyCenter is nog actief
+It keeps your apps up to date from the notification area. Right-click its icon to quit.	Het houdt uw apps up-to-date vanuit het systeemvak. Klik met de rechtermuisknop op het pictogram om af te sluiten.
+Jan	jan
+Feb	feb
+Mar	mrt
+Apr	apr
+May	mei
+Jun	jun
+Jul	jul
+Aug	aug
+Sep	sep
+Oct	okt
+Nov	nov
+Dec	dec
+{month} {day}, {year}	{day} {month} {year}
+This release has no notes.	Deze release heeft geen opmerkingen.
+just now	zojuist
+{n} min ago	{n} min geleden
+{n} h ago	{n} u geleden
+{n} d ago	{n} d geleden
+Suite order	Suitevolgorde
+Name	Naam
+Recently released	Recent uitgebracht
+Most used	Meest gebruikt
+Every hour	Elk uur
+Every 4 hours	Elke 4 uur
+Once a day	Eenmaal per dag
+Only when I ask	Alleen op verzoek
+Not available here	Hier niet beschikbaar
+Available	Beschikbaar
+Up to date	Up-to-date
+Update available	Update beschikbaar
+Working…	Bezig…
+Installer (.exe)	Installatieprogramma (.exe)
+Installer (.msi)	Installatieprogramma (.msi)
+Design	Ontwerp
+Productivity	Productiviteit
+GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	De uurlimiet van GitHub is bereikt; volledige details zijn over {min} min weer beschikbaar. Intussen worden opgeslagen gegevens weergegeven.

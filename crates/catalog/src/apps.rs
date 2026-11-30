@@ -34,6 +34,9 @@ pub struct AppDef {
     pub homepage: Option<String>,
     /// Lower sorts first in "Suite" order.
     pub order: u32,
+    /// Search words that are never shown: similar products people already know and generic
+    /// terms in several languages ("Corel" finds AnyVector). See [`crate::search`].
+    pub keywords: Vec<String>,
 }
 
 impl Default for AppDef {
@@ -54,6 +57,7 @@ impl Default for AppDef {
             community: false,
             homepage: None,
             order: 100,
+            keywords: Vec::new(),
         }
     }
 }
@@ -85,6 +89,10 @@ impl AppDef {
     }
 }
 
+fn words(list: &[&str]) -> Vec<String> {
+    list.iter().map(|s| s.to_string()).collect()
+}
+
 fn f(title: &str, body: &str) -> Feature {
     Feature { title: title.into(), body: body.into() }
 }
@@ -112,6 +120,7 @@ pub fn builtin_catalog() -> Vec<AppDef> {
             accent: "#2ed596".into(),
             category: "Design".into(),
             order: 10,
+            keywords: words(crate::keywords::ANYVECTOR),
             ..AppDef::default()
         },
         AppDef {
@@ -134,6 +143,7 @@ pub fn builtin_catalog() -> Vec<AppDef> {
             accent: "#f5b942".into(),
             category: "Design".into(),
             order: 20,
+            keywords: words(crate::keywords::ANYFONT),
             ..AppDef::default()
         },
         AppDef {
@@ -156,6 +166,7 @@ pub fn builtin_catalog() -> Vec<AppDef> {
             accent: "#ff5c8a".into(),
             category: "Productivity".into(),
             order: 30,
+            keywords: words(crate::keywords::ANYCAPTURE),
             ..AppDef::default()
         },
     ]

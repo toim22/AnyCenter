@@ -156,6 +156,8 @@ impl AppView {
 pub struct LauncherView {
     pub current: String,
     pub latest: Option<Release>,
+    /// AnyCenter's releases on its track, newest first (for "What's new").
+    pub releases: Vec<Release>,
 }
 
 impl LauncherView {
@@ -251,7 +253,7 @@ pub fn spawn(roots: Roots, settings: Settings, waker: Waker) -> Backend {
             })
             .collect(),
         last_check: settings.last_check,
-        launcher: LauncherView { current: launcher_version(), latest: None },
+        launcher: LauncherView { current: launcher_version(), ..Default::default() },
         ..Model::default()
     };
     let inner = Arc::new(Inner {
@@ -731,7 +733,8 @@ fn recompute_targets(inner: &Inner) {
             .filter(|r| !windows_candidates(r, host, &[]).is_empty())
             .collect();
         lr.sort_by(|x, y| anycenter_catalog::version::compare(&y.version, &x.version));
-        m.launcher.latest = lr.into_iter().next();
+        m.launcher.latest = lr.first().cloned();
+        m.launcher.releases = lr;
         m.launcher.current = launcher_version();
     });
 }

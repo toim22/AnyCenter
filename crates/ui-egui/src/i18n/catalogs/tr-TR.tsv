@@ -1,0 +1,225 @@
+# Türkçe. Biçim: İngilizce metin<TAB>çeviri. {Yer tutucuları} koruyun.
+AnyCenter was updated to {version}	AnyCenter {version} sürümüne güncellendi
+The last self-update didn't install: {e}	Son AnyCenter güncellemesi yüklenemedi: {e}
+1 update available	1 güncelleme var
+{n} updates available	{n} güncelleme var
+Search apps  (Ctrl+F)	Uygulama ara  (Ctrl+F)
+Settings	Ayarlar
+Show as a list	Liste olarak göster
+Show as cards	Kart olarak göster
+Checking…	Denetleniyor…
+Refresh	Yenile
+Check for updates (F5)	Güncellemeleri denetle (F5)
+Update 1 app	1 uygulamayı güncelle
+Update {n} apps	{n} uygulamayı güncelle
+Automatic (Windows language)	Otomatik (Windows dili)
+Language	Dil
+LIBRARY	KİTAPLIK
+All apps	Tüm uygulamalar
+Installed	Yüklü
+Updates	Güncellemeler
+Not installed	Yüklü değil
+Hidden	Gizli
+ANYCENTER	ANYCENTER
+Activity	Etkinlik
+What's new	Yenilikler
+Update AnyCenter to {version}	AnyCenter'ı {version} sürümüne güncelle
+A new version of AnyCenter is available	AnyCenter'ın yeni bir sürümü var
+GitHub limit hit; back in {min} min	GitHub sınırına ulaşıldı; {min} dk sonra tekrar
+Offline	Çevrimdışı
+Checked {ago}	{ago} denetlendi
+Not checked yet	Henüz denetlenmedi
+AnyCenter is restarting to finish its update	AnyCenter güncellemeyi tamamlamak için yeniden başlatılıyor
+Cancel	İptal
+AnyCenter couldn't update: {e}	AnyCenter güncellenemedi: {e}
+Dismiss	Kapat
+Learn more	Daha fazla bilgi
+Couldn't check for updates. Showing saved information.	Güncellemeler denetlenemedi. Kayıtlı bilgiler gösteriliyor.
+Try again	Yeniden dene
+Downloading…	İndiriliyor…
+Verifying…	Doğrulanıyor…
+Reverse order	Sırayı ters çevir
+Sort by	Sırala
+No apps match your search.	Aramanızla eşleşen uygulama yok.
+Everything is up to date.	Her şey güncel.
+Nothing here yet.	Burada henüz bir şey yok.
+INSTALLED	YÜKLÜ
+NOT INSTALLED	YÜKLÜ DEĞİL
+Latest {v} · {date}	En son {v} · {date}
+No release published yet for this system	Bu sistem için henüz sürüm yayımlanmadı
+More options	Diğer seçenekler
+Not installed · latest {v}	Yüklü değil · en son {v}
+Update available: {from} → {to}	Güncelleme var: {from} → {to}
+Installed {v} · newer than the latest release	{v} yüklü · en son sürümden yeni
+Installed {v} · up to date	{v} yüklü · güncel
+running	çalışıyor
+Saved information; GitHub couldn't be reached	Kayıtlı bilgiler; GitHub'a ulaşılamadı
+Update to {v}	{v} sürümüne güncelle
+Install	Yükle
+Open	Aç
+View on GitHub	GitHub'da görüntüle
+Installing	Yükleniyor
+Updating	Güncelleniyor
+Reinstalling	Yeniden yükleniyor
+Removing	Kaldırılıyor
+Queued…	Sırada…
+Downloading {done} of {total}	{done} / {total} indiriliyor
+Downloading {done}	{done} indiriliyor
+{t} left	{t} kaldı
+{name} is open. Close it to continue.	{name} açık. Devam etmek için kapatın.
+Waiting for other installs…	Diğer yüklemeler bekleniyor…
+Removing…	Kaldırılıyor…
+Download paused	İndirme duraklatıldı
+Pause	Duraklat
+Resume	Sürdür
+Close {name} and continue	{name} uygulamasını kapat ve devam et
+Choose version	Sürüm seç
+pre-release	ön sürüm
+Release notes	Sürüm notları
+Show in Explorer	Dosya Gezgini'nde göster
+Add desktop shortcut	Masaüstü kısayolu ekle
+Added a {name} shortcut to the desktop	Masaüstüne {name} kısayolu eklendi
+Couldn't add the shortcut: {e}	Kısayol eklenemedi: {e}
+Reinstall	Yeniden yükle
+Uninstall…	Kaldır…
+Website	Web sitesi
+GitHub repository	GitHub deposu
+All releases	Tüm sürümler
+App	Uygulama
+Installed version	Yüklü sürüm
+Latest	En son
+Released	Yayın tarihi
+Status	Durum
+APP DETAILS	UYGULAMA AYRINTILARI
+Close (Esc)	Kapat (Esc)
+Next app	Sonraki uygulama
+Previous app	Önceki uygulama
+Version {v}	Sürüm {v}
+WEBSITE	WEB SİTESİ
+RELEASES	SÜRÜMLER
+FEATURES	ÖZELLİKLER
+UPDATE TO {v}	{v} SÜRÜMÜNE GÜNCELLE
+INSTALL	YÜKLE
+OPEN	AÇ
+VIEW ON GITHUB	GITHUB'DA GÖRÜNTÜLE
+LATEST RELEASE	EN SON SÜRÜM
+VERSION	SÜRÜM
+RELEASED	YAYIN TARİHİ
+DOWNLOAD	İNDİR
+PLATFORMS	PLATFORMLAR
+No notes were published with this release.	Bu sürümle birlikte not yayımlanmadı.
+UPDATES	GÜNCELLEMELER
+Stable	Kararlı
+Preview	Önizleme
+Include pre-releases for this app	Bu uygulama için ön sürümleri dahil et
+Stay on a version	Bir sürümde kal
+AnyCenter won't offer other versions of this app.	AnyCenter bu uygulamanın başka sürümlerini önermeyecek.
+INSTALLATION	YÜKLEME
+for me	benim için
+for everyone	herkes için
+Installed {v} · {scope}	{v} yüklü · {scope}
+Opened {n} times from AnyCenter	AnyCenter'dan {n} kez açıldı
+This app is installed both for your account and for everyone.	Bu uygulama hem hesabınız hem de tüm kullanıcılar için yüklü.
+In progress	Devam ediyor
+History	Geçmiş
+Nothing has happened yet in this session.	Bu oturumda henüz bir şey olmadı.
+Open log file	Günlük dosyasını aç
+Open downloads folder	İndirilenler klasörünü aç
+Appearance	Görünüm
+Theme	Tema
+System	Sistem
+Dark	Koyu
+Light	Açık
+Check for updates	Güncellemeleri denetle
+Check now	Şimdi denetle
+Install updates automatically	Güncellemeleri otomatik yükle
+Notify me when an update is available	Güncelleme olduğunda bana bildir
+Include pre-releases (betas) for all apps	Tüm uygulamalar için ön sürümleri (beta) dahil et
+AnyCenter updates	AnyCenter güncellemeleri
+AnyCenter updates itself with its installer.	AnyCenter kendi yükleyicisiyle güncellenir.
+AnyCenter updates itself in place (portable copy).	AnyCenter yerinde güncellenir (taşınabilir kopya).
+Installing apps	Uygulama yükleme
+Preferred format	Tercih edilen biçim
+Portable (.zip)	Taşınabilir (.zip)
+Installer (recommended)	Yükleyici (önerilen)
+Updates always use the format an app was installed with.	Güncellemeler her zaman uygulamanın yüklendiği biçimi kullanır.
+Install new apps for everyone on this PC (asks for permission)	Yeni uygulamaları bu bilgisayardaki herkes için yükle (izin ister)
+Portable apps folder	Taşınabilir uygulamalar klasörü
+Browse…	Gözat…
+Default install folder	Varsayılan yükleme klasörü
+Use default	Varsayılanı kullan
+Delete installers after installing	Yüklemeden sonra yükleyicileri sil
+Clear downloaded files	İndirilen dosyaları temizle
+Removed {size} of downloads	{size} indirilen dosya kaldırıldı
+Startup and tray	Başlangıç ve bildirim alanı
+Start AnyCenter when I log in	Oturum açtığımda AnyCenter'ı başlat
+Couldn't change the login item: {e}	Oturum açma öğesi değiştirilemedi: {e}
+Keep running in the notification area when the window is closed	Pencere kapatıldığında bildirim alanında çalışmaya devam et
+Catalog	Katalog
+Get new apps and announcements from the AnyCenter repository	AnyCenter deposundan yeni uygulamaları ve duyuruları al
+Hide community apps	Topluluk uygulamalarını gizle
+Show all hidden apps	Tüm gizli uygulamaları göster
+Advanced	Gelişmiş
+Portable mode: settings and downloads are kept next to AnyCenter.	Taşınabilir mod: ayarlar ve indirilenler AnyCenter'ın yanında tutulur.
+Open data folder	Veri klasörünü aç
+Set ANYCENTER_GITHUB_TOKEN to raise GitHub's request limit.	GitHub istek sınırını yükseltmek için ANYCENTER_GITHUB_TOKEN değişkenini ayarlayın.
+About	Hakkında
+Installs, updates and launches the Any Suite.	Any Suite'i yükler, günceller ve başlatır.
+Check for AnyCenter updates	AnyCenter güncellemelerini denetle
+AnyCenter is up to date.	AnyCenter güncel.
+Releases	Sürümler
+Report a problem	Sorun bildir
+Uninstall {name}?	{name} kaldırılsın mı?
+The app will be removed from this PC. Your documents are not touched.	Uygulama bu bilgisayardan kaldırılacak. Belgelerinize dokunulmaz.
+Uninstall	Kaldır
+Open on GitHub	GitHub'da aç
+Close	Kapat
+Update AnyCenter	AnyCenter'ı güncelle
+AnyCenter {version} is available.	AnyCenter {version} kullanılabilir.
+You have {version}.	Sizdeki sürüm: {version}.
+You can also update later from the sidebar or from Settings.	Daha sonra kenar çubuğundan veya Ayarlar'dan da güncelleyebilirsiniz.
+Download	İndir
+Update and restart	Güncelle ve yeniden başlat
+Not now	Şimdi değil
+What's new in {name}	{name} uygulamasındaki yenilikler
+Release notes appear here after AnyCenter checks GitHub.	AnyCenter GitHub'ı denetledikten sonra sürüm notları burada görünür.
+installed	yüklü
+new	yeni
+AnyCenter is still running	AnyCenter hâlâ çalışıyor
+It keeps your apps up to date from the notification area. Right-click its icon to quit.	Uygulamalarınızı bildirim alanından güncel tutar. Çıkmak için simgesine sağ tıklayın.
+Jan	Oca
+Feb	Şub
+Mar	Mar
+Apr	Nis
+May	May
+Jun	Haz
+Jul	Tem
+Aug	Ağu
+Sep	Eyl
+Oct	Eki
+Nov	Kas
+Dec	Ara
+{month} {day}, {year}	{day} {month} {year}
+This release has no notes.	Bu sürümün notu yok.
+just now	az önce
+{n} min ago	{n} dk önce
+{n} h ago	{n} sa önce
+{n} d ago	{n} gün önce
+Suite order	Paket sırası
+Name	Ad
+Recently released	Son yayımlananlar
+Most used	En çok kullanılanlar
+Every hour	Saatte bir
+Every 4 hours	4 saatte bir
+Once a day	Günde bir
+Only when I ask	Yalnızca istediğimde
+Not available here	Burada kullanılamıyor
+Available	Kullanılabilir
+Up to date	Güncel
+Update available	Güncelleme var
+Working…	Çalışıyor…
+Installer (.exe)	Yükleyici (.exe)
+Installer (.msi)	Yükleyici (.msi)
+Design	Tasarım
+Productivity	Verimlilik
+GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	GitHub saatlik sınırına ulaşıldı; tüm ayrıntılar {min} dk sonra geri gelecek. Bu arada kayıtlı bilgiler gösteriliyor.
