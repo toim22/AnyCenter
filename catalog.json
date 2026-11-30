@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "slug": "anyvector",
+      "name": "AnyVector",
+      "tagline": "Professional vector graphics",
+      "repo": "toim22/AnyVector",
+      "summary": "A fast, native vector illustration and layout editor. Draw with pens and shapes, edit paths node by node, set type, and export print-ready PDF, SVG and PNG, with import of CorelDRAW and other common formats.",
+      "features": [
+        {
+          "title": "Precise drawing",
+          "body": "Pen, Bezier and shape tools with snapping, guides and node editing."
+        },
+        {
+          "title": "Typography",
+          "body": "Rich text, live font preview and text on a path."
+        },
+        {
+          "title": "Import and export",
+          "body": "PDF, SVG, PNG and CorelDRAW import for existing artwork."
+        },
+        {
+          "title": "Native speed",
+          "body": "Written in Rust and rendered on the GPU."
+        }
+      ],
+      "platforms": "Windows, Linux",
+      "inno_app_id": "{6B1E3E52-7C4D-4E0B-9A3F-2B8E5D7C1A90}",
+      "exe": "anyvector.exe",
+      "former_names": [],
+      "accent": "#2ed596",
+      "category": "Design",
+      "community": false,
+      "homepage": null,
+      "order": 10
+    },
+    {
+      "slug": "anyfont",
+      "name": "AnyFont",
+      "tagline": "Fast, friendly font manager",
+      "repo": "toim22/AnyFont",
+      "summary": "Browse, preview, compare, install and organise every font on your PC. Collections, activation without installing, and instant search across thousands of families.",
+      "features": [
+        {
+          "title": "Instant preview",
+          "body": "Type your own sample text and compare families side by side."
+        },
+        {
+          "title": "Collections",
+          "body": "Group fonts by project and activate them only when needed."
+        },
+        {
+          "title": "Clean installs",
+          "body": "Install or remove fonts for your account or for everyone."
+        }
+      ],
+      "platforms": "Windows",
+      "inno_app_id": "{80A727BB-0AF4-4B46-A41E-269BD512170B}",
+      "exe": "anyfont.exe",
+      "former_names": [],
+      "accent": "#f5b942",
+      "category": "Design",
+      "community": false,
+      "homepage": null,
+      "order": 20
+    },
+    {
+      "slug": "anycapture",
+      "name": "AnyCapture",
+      "tagline": "Screen capture, recording and image editor",
+      "repo": "toim22/AnyCapture",
+      "summary": "Capture regions, windows or the full screen, record video, and annotate the result in a built-in editor. Free and open source.",
+      "features": [
+        {
+          "title": "Every kind of capture",
+          "body": "Region, window, full screen and delayed captures."
+        },
+        {
+          "title": "Screen recording",
+          "body": "Record video of your screen."
+        },
+        {
+          "title": "Editor",
+          "body": "Arrows, text, blur, highlights and crop in the AnyCapture Editor."
+        }
+      ],
+      "platforms": "Windows",
+      "inno_app_id": "{C59F0FFC-FF4A-4107-8483-9934772DA4EB}",
+      "exe": "AnyCapture.exe",
+      "former_names": [
+        "Snapnab"
+      ],
+      "accent": "#ff5c8a",
+      "category": "Productivity",
+      "community": false,
+      "homepage": null,
+      "order": 30
+    }
+  ],
+  "app_renames": [],
+  "notices": []
+}

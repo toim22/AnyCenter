@@ -1,0 +1,69 @@
+[workspace]
+resolver = "2"
+members = [
+    "apps/anycenter",
+    "crates/catalog",
+    "crates/native",
+    "crates/update",
+    "crates/ui-egui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Antonio Rezende"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/toim22/AnyCenter"
+homepage = "https://github.com/toim22/AnyCenter"
+
+[workspace.dependencies]
+anycenter_catalog = { path = "crates/catalog" }
+anycenter_native = { path = "crates/native" }
+anycenter_update = { path = "crates/update" }
+anycenter_ui_egui = { path = "crates/ui-egui" }
+
+# GUI
+egui = "0.31"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "wgpu", "glow", "persistence", "accesskit"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# OS integration
+tray-icon = "0.21"
+notify-rust = "4"
+rfd = "0.15"
+webbrowser = "1"
+winreg = "0.55"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_Security",
+    "Win32_Security_WinTrust",
+    "Win32_Security_Cryptography",
+    "Win32_System_Registry",
+    "Win32_Graphics_Gdi",
+] }
+
+# Networking / data
+ureq = { version = "3", features = ["platform-verifier"] }
+sha2 = "0.10"
+getrandom = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ron = "0.8"
+semver = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+jiff = "0.2"
+log = "0.4"
+env_logger = "0.11"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = 3
+panic = "abort"

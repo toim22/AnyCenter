@@ -1,0 +1,193 @@
+# Português (Brasil). Formato: texto em inglês<TAB>tradução. Mantenha os {marcadores}.
+AnyCenter was updated to {version}	O AnyCenter foi atualizado para {version}
+The last self-update didn't install: {e}	A última atualização do AnyCenter não foi instalada: {e}
+1 update available	1 atualização disponível
+{n} updates available	{n} atualizações disponíveis
+Search apps  (Ctrl+F)	Buscar apps  (Ctrl+F)
+Settings	Configurações
+Show as a list	Mostrar em lista
+Show as cards	Mostrar em cartões
+Checking…	Verificando…
+Check for updates (F5)	Procurar atualizações (F5)
+Update 1 app	Atualizar 1 app
+Update {n} apps	Atualizar {n} apps
+LIBRARY	BIBLIOTECA
+All apps	Todos os apps
+Installed	Instalados
+Updates	Atualizações
+Not installed	Não instalados
+Hidden	Ocultos
+ANYCENTER	ANYCENTER
+Activity	Atividade
+GitHub limit hit; back in {min} min	Limite do GitHub atingido; volta em {min} min
+Offline	Sem conexão
+Checked {ago}	Verificado {ago}
+Not checked yet	Ainda não verificado
+AnyCenter is restarting to finish its update	O AnyCenter está reiniciando para concluir a atualização
+Cancel	Cancelar
+AnyCenter {version} is available.	O AnyCenter {version} está disponível.
+Later	Depois
+What's new	Novidades
+Download	Baixar
+Update and restart	Atualizar e reiniciar
+Dismiss	Dispensar
+Learn more	Saiba mais
+GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	O limite por hora do GitHub foi atingido; os detalhes completos voltam em {min} min. Enquanto isso, as informações salvas são exibidas.
+Couldn't check for updates. Showing saved information.	Não foi possível procurar atualizações. Exibindo informações salvas.
+Try again	Tentar novamente
+Downloading…	Baixando…
+Verifying…	Verificando…
+Reverse order	Inverter ordem
+Sort by	Ordenar por
+No apps match your search.	Nenhum app corresponde à busca.
+Everything is up to date.	Tudo está atualizado.
+Nothing here yet.	Nada aqui ainda.
+Details	Detalhes
+No release published yet for this system	Nenhuma versão publicada ainda para este sistema
+Not installed · latest {v}	Não instalado · mais recente {v}
+Update available: {from} → {to}	Atualização disponível: {from} → {to}
+Installed {v} · newer than the latest release	{v} instalado · mais novo que a última versão
+Installed {v} · up to date	{v} instalado · atualizado
+running	em execução
+Saved information; GitHub couldn't be reached	Informações salvas; não foi possível acessar o GitHub
+Update to {v}	Atualizar para {v}
+Install	Instalar
+Open	Abrir
+View on GitHub	Ver no GitHub
+Installing	Instalando
+Updating	Atualizando
+Reinstalling	Reinstalando
+Removing	Removendo
+Queued…	Na fila…
+Downloading {done} of {total}	Baixando {done} de {total}
+Downloading {done}	Baixando {done}
+{t} left	faltam {t}
+{name} is open. Close it to continue.	O {name} está aberto. Feche-o para continuar.
+Waiting for other installs…	Aguardando outras instalações…
+Removing…	Removendo…
+Download paused	Download pausado
+Pause	Pausar
+Resume	Continuar
+Close {name} and continue	Fechar o {name} e continuar
+Release notes	Notas da versão
+Launch options…	Opções de inicialização…
+Show in Explorer	Mostrar no Explorador
+Reinstall	Reinstalar
+Uninstall…	Desinstalar…
+Unpin	Desafixar
+Pin to top	Fixar no topo
+Show in library	Mostrar na biblioteca
+Hide from library	Ocultar da biblioteca
+Open on GitHub	Abrir no GitHub
+Report a problem	Relatar um problema
+App	App
+Latest	Mais recente
+Released	Lançado
+Status	Status
+Library	Biblioteca
+for me	para mim
+for everyone	para todos
+More	Mais
+About	Sobre
+Features	Recursos
+What's new in {v}	Novidades da {v}
+Full changelog	Histórico completo
+Updates for this app	Atualizações deste app
+Stable	Estável
+Preview	Prévia
+Include pre-releases for this app	Incluir pré-lançamentos deste app
+Stay on a version	Ficar em uma versão
+AnyCenter won't offer other versions of this app.	O AnyCenter não vai oferecer outras versões deste app.
+Versions	Versões
+pre-release	pré-lançamento
+Portable	Portátil
+Installation	Instalação
+Opened {n} times from AnyCenter	Aberto {n} vezes pelo AnyCenter
+This app is installed both for your account and for everyone.	Este app está instalado tanto para sua conta quanto para todos.
+Launch options	Opções de inicialização
+Edit	Editar
+Links	Links
+Website	Site
+Releases	Versões no GitHub
+In progress	Em andamento
+History	Histórico
+Nothing has happened yet in this session.	Nada aconteceu ainda nesta sessão.
+Open log file	Abrir arquivo de log
+Open downloads folder	Abrir pasta de downloads
+Appearance	Aparência
+Theme	Tema
+System	Sistema
+Dark	Escuro
+Light	Claro
+Language	Idioma
+Automatic	Automático
+Check for updates	Procurar atualizações
+Check now	Verificar agora
+Install updates automatically	Instalar atualizações automaticamente
+Notify me when an update is available	Avisar quando houver uma atualização
+Include pre-releases (betas) for all apps	Incluir pré-lançamentos (betas) de todos os apps
+AnyCenter updates	Atualizações do AnyCenter
+AnyCenter updates itself with its installer.	O AnyCenter se atualiza com o próprio instalador.
+AnyCenter updates itself in place (portable copy).	O AnyCenter se atualiza no lugar (cópia portátil).
+Installing apps	Instalação de apps
+Preferred format	Formato preferido
+Portable (.zip)	Portátil (.zip)
+Installer (recommended)	Instalador (recomendado)
+Updates always use the format an app was installed with.	As atualizações sempre usam o formato com que o app foi instalado.
+Install new apps for everyone on this PC (asks for permission)	Instalar novos apps para todos neste PC (pede permissão)
+Portable apps folder	Pasta dos apps portáteis
+Browse…	Procurar…
+Default install folder	Pasta de instalação padrão
+Use default	Usar o padrão
+Delete installers after installing	Apagar instaladores após instalar
+Clear downloaded files	Limpar arquivos baixados
+Removed {size} of downloads	{size} de downloads removidos
+Startup and tray	Inicialização e bandeja
+Start AnyCenter when I log in	Iniciar o AnyCenter quando eu entrar no Windows
+Couldn't change the login item: {e}	Não foi possível alterar a inicialização: {e}
+Keep running in the notification area when the window is closed	Continuar na área de notificação quando a janela for fechada
+Catalog	Catálogo
+Get new apps and announcements from the AnyCenter repository	Receber novos apps e avisos do repositório do AnyCenter
+Hide community apps	Ocultar apps da comunidade
+Show all hidden apps	Mostrar todos os apps ocultos
+Advanced	Avançado
+Portable mode: settings and downloads are kept next to AnyCenter.	Modo portátil: configurações e downloads ficam ao lado do AnyCenter.
+Open data folder	Abrir pasta de dados
+Set ANYCENTER_GITHUB_TOKEN to raise GitHub's request limit.	Defina ANYCENTER_GITHUB_TOKEN para aumentar o limite de requisições do GitHub.
+Installs, updates and launches the Any Suite.	Instala, atualiza e abre os apps da Any Suite.
+Uninstall {name}?	Desinstalar o {name}?
+The app will be removed from this PC. Your documents are not touched.	O app será removido deste PC. Seus documentos não são alterados.
+Uninstall	Desinstalar
+{name} launch options	Opções de inicialização do {name}
+Flags added each time the app is opened	Parâmetros adicionados sempre que o app é aberto
+Separate flags with spaces. Quote a value that has spaces in it.	Separe os parâmetros com espaços. Use aspas em valores com espaços.
+A quote isn't closed.	Há uma aspa sem fechamento.
+Save	Salvar
+Close	Fechar
+AnyCenter is still running	O AnyCenter continua em execução
+It keeps your apps up to date from the notification area. Right-click its icon to quit.	Ele mantém seus apps atualizados pela área de notificação. Clique com o botão direito no ícone para sair.
+This release has no notes.	Esta versão não tem notas.
+just now	agora mesmo
+{n} min ago	há {n} min
+{n} h ago	há {n} h
+{n} d ago	há {n} d
+Suite order	Ordem da suíte
+Name	Nome
+Recently released	Lançados recentemente
+Most used	Mais usados
+Every hour	A cada hora
+Every 4 hours	A cada 4 horas
+Once a day	Uma vez por dia
+Only when I ask	Só quando eu pedir
+Not available here	Indisponível aqui
+Available	Disponível
+Up to date	Atualizado
+Update available	Atualização disponível
+Working…	Trabalhando…
+Installed {v} · {scope}	{v} instalado · {scope}
+installed	instalada
+Installed version	Versão instalada
+Design	Design
+Productivity	Produtividade
+Installer (.exe)	Instalador (.exe)
+Installer (.msi)	Instalador (.msi)

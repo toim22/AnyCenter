@@ -1,0 +1,17 @@
+[package]
+name = "anycenter_update"
+description = "AnyCenter self-update: staging, helper process, swap and rollback"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+anycenter_catalog.workspace = true
+anycenter_native.workspace = true
+zip.workspace = true
+log.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

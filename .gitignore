@@ -1,0 +1,16 @@
+/target/
+/dist/
+**/*.rs.bk
+*.pdb
+
+# Local portable test data
+AnyCenterData/
+portable.txt
+
+# Original raw artwork (assets/ holds the processed copies)
+ChatGPT Image *.png
+
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

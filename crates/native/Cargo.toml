@@ -1,0 +1,23 @@
+[package]
+name = "anycenter_native"
+description = "AnyCenter backend: jobs, HTTP, GitHub source, installers, registry, single instance"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+anycenter_catalog.workspace = true
+ureq.workspace = true
+sha2.workspace = true
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+zip.workspace = true
+log.workspace = true
+notify-rust.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+winreg.workspace = true
+windows-sys.workspace = true

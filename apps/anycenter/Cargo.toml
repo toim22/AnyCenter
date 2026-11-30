@@ -1,0 +1,41 @@
+[package]
+name = "anycenter"
+description = "AnyCenter - launcher and updater for the Any Suite"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[[bin]]
+name = "anycenter"
+path = "src/main.rs"
+
+[dependencies]
+anycenter_catalog.workspace = true
+anycenter_native.workspace = true
+anycenter_update.workspace = true
+anycenter_ui_egui.workspace = true
+eframe.workspace = true
+egui.workspace = true
+image.workspace = true
+tray-icon.workspace = true
+ron.workspace = true
+log.workspace = true
+env_logger.workspace = true
+jiff.workspace = true
+webbrowser.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[package.metadata.winresource]
+ProductName = "AnyCenter"
+FileDescription = "AnyCenter"
+CompanyName = "Antonio Rezende"
+LegalCopyright = "Copyright (c) Antonio Rezende. MIT OR Apache-2.0."
+OriginalFilename = "anycenter.exe"
