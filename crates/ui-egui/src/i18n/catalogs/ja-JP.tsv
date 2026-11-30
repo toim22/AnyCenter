@@ -73,7 +73,6 @@ Download paused	ダウンロードを一時停止しました
 Pause	一時停止
 Resume	再開
 Close {name} and continue	{name} を閉じて続行
-Choose version	バージョンを選択
 pre-release	プレリリース
 Release notes	リリース ノート
 Show in Explorer	エクスプローラーで表示
@@ -223,3 +222,7 @@ Installer (.msi)	インストーラー (.msi)
 Design	デザイン
 Productivity	生産性
 GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	GitHub の 1 時間あたりの制限に達しました。詳細は {min} 分後に再び表示されます。それまでは保存済みの情報を表示します。
+Choose version…	バージョンを選択…
+Choose a version of {name}	{name} のバージョンを選択
+Installing another version replaces the one installed now.	別のバージョンをインストールすると、現在のバージョンが置き換えられます。
+Stay on the version I install (don't offer updates)	インストールしたバージョンを維持する (更新を提案しない)

@@ -73,7 +73,6 @@ Download paused	Stahování pozastaveno
 Pause	Pozastavit
 Resume	Pokračovat
 Close {name} and continue	Zavřít {name} a pokračovat
-Choose version	Vybrat verzi
 pre-release	předběžná verze
 Release notes	Poznámky k verzi
 Show in Explorer	Zobrazit v Průzkumníkovi
@@ -223,3 +222,7 @@ Installer (.msi)	Instalační program (.msi)
 Design	Design
 Productivity	Produktivita
 GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	Byl dosažen hodinový limit GitHubu; úplné údaje budou znovu za {min} min. Mezitím se zobrazují uložené informace.
+Choose version…	Vybrat verzi…
+Choose a version of {name}	Vyberte verzi aplikace {name}
+Installing another version replaces the one installed now.	Instalace jiné verze nahradí právě nainstalovanou.
+Stay on the version I install (don't offer updates)	Zůstat u instalované verze (nenabízet aktualizace)

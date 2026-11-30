@@ -73,7 +73,6 @@ Download paused	Hämtningen har pausats
 Pause	Pausa
 Resume	Återuppta
 Close {name} and continue	Stäng {name} och fortsätt
-Choose version	Välj version
 pre-release	förhandsversion
 Release notes	Viktig information
 Show in Explorer	Visa i Utforskaren
@@ -223,3 +222,7 @@ Installer (.msi)	Installationsprogram (.msi)
 Design	Design
 Productivity	Produktivitet
 GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	GitHubs timgräns har nåtts; fullständig information visas igen om {min} min. Under tiden visas sparad information.
+Choose version…	Välj version…
+Choose a version of {name}	Välj en version av {name}
+Installing another version replaces the one installed now.	Om du installerar en annan version ersätts den som är installerad nu.
+Stay on the version I install (don't offer updates)	Stanna kvar på versionen jag installerar (erbjud inga uppdateringar)

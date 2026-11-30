@@ -73,7 +73,6 @@ Download paused	Download onderbroken
 Pause	Onderbreken
 Resume	Hervatten
 Close {name} and continue	{name} sluiten en doorgaan
-Choose version	Versie kiezen
 pre-release	pre-release
 Release notes	Releaseopmerkingen
 Show in Explorer	Weergeven in Verkenner
@@ -223,3 +222,7 @@ Installer (.msi)	Installatieprogramma (.msi)
 Design	Ontwerp
 Productivity	Productiviteit
 GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	De uurlimiet van GitHub is bereikt; volledige details zijn over {min} min weer beschikbaar. Intussen worden opgeslagen gegevens weergegeven.
+Choose version…	Versie kiezen…
+Choose a version of {name}	Kies een versie van {name}
+Installing another version replaces the one installed now.	Een andere versie installeren vervangt de huidige.
+Stay on the version I install (don't offer updates)	Bij de geïnstalleerde versie blijven (geen updates aanbieden)

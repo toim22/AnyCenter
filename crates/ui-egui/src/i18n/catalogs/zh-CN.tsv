@@ -73,7 +73,6 @@ Download paused	下载已暂停
 Pause	暂停
 Resume	继续
 Close {name} and continue	关闭 {name} 并继续
-Choose version	选择版本
 pre-release	预发布
 Release notes	发行说明
 Show in Explorer	在资源管理器中显示
@@ -223,3 +222,7 @@ Installer (.msi)	安装程序 (.msi)
 Design	设计
 Productivity	效率
 GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	已达到 GitHub 每小时限制，完整详情将在 {min} 分钟后恢复。在此期间显示已保存的信息。
+Choose version…	选择版本…
+Choose a version of {name}	选择 {name} 的版本
+Installing another version replaces the one installed now.	安装其他版本会替换当前已安装的版本。
+Stay on the version I install (don't offer updates)	保留我安装的版本（不提示更新）

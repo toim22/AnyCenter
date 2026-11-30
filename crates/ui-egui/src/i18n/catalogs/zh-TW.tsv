@@ -73,7 +73,6 @@ Download paused	下載已暫停
 Pause	暫停
 Resume	繼續
 Close {name} and continue	關閉 {name} 並繼續
-Choose version	選擇版本
 pre-release	發行前版本
 Release notes	版本資訊
 Show in Explorer	在檔案總管中顯示
@@ -223,3 +222,7 @@ Installer (.msi)	安裝程式 (.msi)
 Design	設計
 Productivity	生產力
 GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	已達 GitHub 每小時限制，完整詳細資料將在 {min} 分鐘後恢復。在此期間會顯示已儲存的資訊。
+Choose version…	選擇版本…
+Choose a version of {name}	選擇 {name} 的版本
+Installing another version replaces the one installed now.	安裝其他版本會取代目前已安裝的版本。
+Stay on the version I install (don't offer updates)	保留我安裝的版本（不提示更新）

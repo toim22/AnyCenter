@@ -62,6 +62,8 @@ enum Dialog {
     LauncherUpdate(anycenter_catalog::Release),
     /// AnyCenter's release notes, newest first.
     WhatsNew,
+    /// Every published version of an app, to install one; `stay` keeps it (no update offers).
+    ChooseVersion { slug: String, stay: bool },
 }
 
 #[derive(Default)]
@@ -1097,31 +1099,12 @@ impl LauncherApp {
         let slug = a.def.slug.clone();
         let idle = a.job.is_none();
 
-        // Choose version: install any published version (downgrade or a pre-release).
-        ui.add_enabled_ui(idle && !a.releases.is_empty(), |ui| {
-            ui.menu_button(t("Choose version"), |ui| {
-                ui.set_min_width(220.0);
-                let installed_v = a.installed.as_ref().map(|i| i.version.clone());
-                egui::ScrollArea::vertical().max_height(360.0).show(ui, |ui| {
-                    for r in a.releases.iter().take(30) {
-                        let is_installed =
-                            installed_v.as_deref().is_some_and(|v| anycenter_catalog::version::same(v, &r.version));
-                        let mut label = format!("{}   {}", r.version, pretty_date(&r.published_at));
-                        if r.prerelease {
-                            label.push_str(&format!("  · {}", t("pre-release")));
-                        }
-                        if is_installed {
-                            label = format!("✔ {label}");
-                        }
-                        let resp = ui.add_enabled(!is_installed, egui::Button::new(label).frame(false));
-                        if resp.clicked() {
-                            self.send(Command::Install { slug: slug.clone(), version: Some(r.version.clone()), kind: None });
-                            ui.close_menu();
-                        }
-                    }
-                });
-            });
-        });
+        // Choose version: a window of its own, not a submenu. A long list in a submenu has
+        // to cover the menu it came from when there's no room beside it.
+        if ui.add_enabled(idle && !a.releases.is_empty(), egui::Button::new(t("Choose version…"))).clicked() {
+            self.dialog = Some(Dialog::ChooseVersion { slug: slug.clone(), stay: false });
+            ui.close_menu();
+        }
         if let Some(r) = self.notes_release(a).cloned() {
             if ui.button(t("Release notes")).clicked() {
                 self.show_notes(a, &r);
@@ -1867,6 +1850,74 @@ impl LauncherApp {
                     next = Some(Dialog::LauncherUpdate(latest));
                 }
             }
+            Dialog::ChooseVersion { slug, mut stay } => {
+                let Some(a) = self.model.app(&slug).cloned() else {
+                    return;
+                };
+                let installed_v = a.installed.as_ref().map(|i| i.version.clone());
+                let mut chosen: Option<String> = None;
+                let mut notes: Option<anycenter_catalog::Release> = None;
+                let p = palette(theme::is_dark(ctx));
+                modal(ctx, &tf("Choose a version of {name}", &[("name", &a.def.name)]), &mut keep, |ui| {
+                    ui.set_width(520.0);
+                    if a.installed.is_some() {
+                        ui.label(RichText::new(t("Installing another version replaces the one installed now.")).small().weak());
+                    }
+                    ui.add_space(4.0);
+                    egui::ScrollArea::vertical().max_height(380.0).show(ui, |ui| {
+                        egui::Grid::new(("versions", &slug)).striped(true).num_columns(3).spacing([16.0, 8.0]).min_col_width(0.0).show(ui, |ui| {
+                            for r in &a.releases {
+                                let is_installed =
+                                    installed_v.as_deref().is_some_and(|v| anycenter_catalog::version::same(v, &r.version));
+                                ui.horizontal(|ui| {
+                                    ui.label(RichText::new(&r.version).monospace().strong());
+                                    if r.prerelease {
+                                        chip(ui, &t("pre-release"), WARNING);
+                                    }
+                                    if a.latest_version().is_some_and(|v| anycenter_catalog::version::same(v, &r.version)) {
+                                        chip(ui, &t("Latest"), ACCENT);
+                                    }
+                                });
+                                ui.label(RichText::new(pretty_date(&r.published_at)).color(p.weak));
+                                ui.horizontal(|ui| {
+                                    if ui.small_button(t("Release notes")).clicked() {
+                                        notes = Some(r.clone());
+                                    }
+                                    if is_installed {
+                                        ui.label(RichText::new(format!("✔ {}", t("installed"))).color(SUCCESS));
+                                    } else if ui.add(primary_button(&t("Install"), ACCENT)).clicked() {
+                                        chosen = Some(r.version.clone());
+                                    }
+                                });
+                                ui.end_row();
+                            }
+                        });
+                    });
+                    ui.add_space(6.0);
+                    ui.checkbox(&mut stay, t("Stay on the version I install (don't offer updates)"));
+                    ui.add_space(4.0);
+                    ui.horizontal(|ui| {
+                        ui.hyperlink_to(t("All releases"), a.def.releases_url());
+                        ui.with_layout(Layout::right_to_left(Align::Center), |ui| !ui.button(t("Close")).clicked()).inner
+                    })
+                    .inner
+                        && chosen.is_none()
+                        && notes.is_none()
+                });
+                if let Some(v) = chosen {
+                    if stay {
+                        self.settings.versions.insert(slug.clone(), VersionTrack::Pinned);
+                        self.settings.pinned_versions.insert(slug.clone(), v.clone());
+                        self.dirty = true;
+                    }
+                    self.send(Command::Install { slug, version: Some(v), kind: None });
+                } else if let Some(r) = notes {
+                    self.show_notes(&a, &r);
+                    return;
+                } else if keep {
+                    next = Some(Dialog::ChooseVersion { slug, stay });
+                }
+            }
             Dialog::WhatsNew => {
                 let releases = self.model.launcher.releases.clone();
                 let current = launcher_version();
@@ -1965,6 +2016,13 @@ impl LauncherApp {
                 "settings" => Page::Settings,
                 "activity" => Page::Activity,
                 "library" => Page::Library,
+                s if s.starts_with("versions:") => {
+                    let slug = s.trim_start_matches("versions:").to_string();
+                    if self.dialog.is_none() && !REQUESTED.load(Ordering::Relaxed) {
+                        self.dialog = Some(Dialog::ChooseVersion { slug: slug.clone(), stay: false });
+                    }
+                    Page::Details(slug)
+                }
                 slug => Page::Details(slug.to_string()),
             };
         }

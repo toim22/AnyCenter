@@ -73,7 +73,6 @@ Download paused	İndirme duraklatıldı
 Pause	Duraklat
 Resume	Sürdür
 Close {name} and continue	{name} uygulamasını kapat ve devam et
-Choose version	Sürüm seç
 pre-release	ön sürüm
 Release notes	Sürüm notları
 Show in Explorer	Dosya Gezgini'nde göster
@@ -223,3 +222,7 @@ Installer (.msi)	Yükleyici (.msi)
 Design	Tasarım
 Productivity	Verimlilik
 GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	GitHub saatlik sınırına ulaşıldı; tüm ayrıntılar {min} dk sonra geri gelecek. Bu arada kayıtlı bilgiler gösteriliyor.
+Choose version…	Sürüm seç…
+Choose a version of {name}	{name} için bir sürüm seçin
+Installing another version replaces the one installed now.	Başka bir sürüm yüklemek şu anki sürümün yerini alır.
+Stay on the version I install (don't offer updates)	Yüklediğim sürümde kal (güncelleme önerme)

@@ -73,7 +73,6 @@ Download paused	Download pausado
 Pause	Pausar
 Resume	Continuar
 Close {name} and continue	Fechar o {name} e continuar
-Choose version	Escolher versão
 pre-release	pré-lançamento
 Release notes	Notas da versão
 Show in Explorer	Mostrar no Explorador
@@ -223,3 +222,7 @@ Installer (.msi)	Instalador (.msi)
 Design	Design
 Productivity	Produtividade
 GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	O limite por hora do GitHub foi atingido; os detalhes completos voltam em {min} min. Enquanto isso, as informações salvas são exibidas.
+Choose version…	Escolher versão…
+Choose a version of {name}	Escolher uma versão do {name}
+Installing another version replaces the one installed now.	Instalar outra versão substitui a instalada agora.
+Stay on the version I install (don't offer updates)	Manter a versão que eu instalar (não oferecer atualizações)

@@ -73,7 +73,6 @@ Download paused	Загрузка приостановлена
 Pause	Приостановить
 Resume	Продолжить
 Close {name} and continue	Закрыть {name} и продолжить
-Choose version	Выбрать версию
 pre-release	предварительная
 Release notes	Заметки о выпуске
 Show in Explorer	Показать в проводнике
@@ -223,3 +222,7 @@ Installer (.msi)	Установщик (.msi)
 Design	Дизайн
 Productivity	Продуктивность
 GitHub's hourly limit was reached; full details return in {min} min. Saved information is shown meanwhile.	Достигнут часовой лимит GitHub; полные сведения вернутся через {min} мин. Пока показаны сохранённые данные.
+Choose version…	Выбрать версию…
+Choose a version of {name}	Выберите версию {name}
+Installing another version replaces the one installed now.	Установка другой версии заменит текущую.
+Stay on the version I install (don't offer updates)	Оставаться на устанавливаемой версии (не предлагать обновления)
